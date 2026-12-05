@@ -1,0 +1,225 @@
+{
+  "id": "DET-0005",
+  "uuid": "9a0c3d27-6e58-4b14-8f72-0d5e1a9c7b36",
+  "title": "New local account promoted to a privileged group",
+  "description": "An account is created and then added to a group on the same host inside thirty minutes. Legitimate provisioning follows a change record; this sequence without one is a persistence indicator.",
+  "status": "stable",
+  "author": "Andrés Ramírez",
+  "date": "2026-12-05",
+  "severity": "high",
+  "confidence": "medium",
+  "logsource": {
+    "product": "any",
+    "service": "account_management"
+  },
+  "attack": {
+    "tactics": [
+      "TA0003"
+    ],
+    "techniques": [
+      "T1136.001",
+      "T1098"
+    ]
+  },
+  "type": "sequence",
+  "selection": [
+    {
+      "field": "class_uid",
+      "op": "eq",
+      "value": 3001
+    }
+  ],
+  "sequence": {
+    "join": [
+      "host.name"
+    ],
+    "window_seconds": 1800,
+    "stages": [
+      {
+        "name": "account_created",
+        "min_count": 1,
+        "selection": [
+          {
+            "field": "activity_name",
+            "op": "eq",
+            "value": "Create"
+          }
+        ]
+      },
+      {
+        "name": "group_membership_added",
+        "min_count": 1,
+        "selection": [
+          {
+            "field": "activity_name",
+            "op": "eq",
+            "value": "Add Member To Group"
+          }
+        ]
+      }
+    ]
+  },
+  "response": {
+    "triage": "Match the account against the change record. With no approved request, disable it and audit its activity.",
+    "runbook": "RB-003",
+    "automation": "open_ticket"
+  },
+  "false_positives": [
+    "Approved onboarding automation, which should carry a change identifier that filters can key on"
+  ],
+  "references": [
+    "https://attack.mitre.org/techniques/T1136/001/"
+  ],
+  "tests": {
+    "true_positive": [
+      [
+        {
+          "time": 1764950400000,
+          "ts": "",
+          "class_uid": 3001,
+          "class_name": "Account Change",
+          "activity_name": "Create",
+          "source": "windows_security",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "success",
+          "host.name": "dc-01",
+          "actor.user": "svc_helper",
+          "target.user": "svc_helper",
+          "src_ip": "198.51.100.37",
+          "dst_ip": "",
+          "dst_port": 0,
+          "proto": "",
+          "process.name": "",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 0,
+          "event_code": "4720",
+          "message": ""
+        },
+        {
+          "time": 1764950520000,
+          "ts": "",
+          "class_uid": 3001,
+          "class_name": "Account Change",
+          "activity_name": "Add Member To Group",
+          "source": "windows_security",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "success",
+          "host.name": "dc-01",
+          "actor.user": "svc_helper",
+          "target.user": "svc_helper",
+          "src_ip": "198.51.100.37",
+          "dst_ip": "",
+          "dst_port": 0,
+          "proto": "",
+          "process.name": "",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 0,
+          "event_code": "4732",
+          "message": ""
+        }
+      ]
+    ],
+    "true_negative": [
+      [
+        {
+          "time": 1764950400000,
+          "ts": "",
+          "class_uid": 3001,
+          "class_name": "Account Change",
+          "activity_name": "Create",
+          "source": "windows_security",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "success",
+          "host.name": "dc-01",
+          "actor.user": "svc_helper",
+          "target.user": "svc_helper",
+          "src_ip": "198.51.100.37",
+          "dst_ip": "",
+          "dst_port": 0,
+          "proto": "",
+          "process.name": "",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 0,
+          "event_code": "4720",
+          "message": ""
+        }
+      ],
+      [
+        {
+          "time": 1764950400000,
+          "ts": "",
+          "class_uid": 3001,
+          "class_name": "Account Change",
+          "activity_name": "Create",
+          "source": "windows_security",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "success",
+          "host.name": "dc-01",
+          "actor.user": "svc_helper",
+          "target.user": "svc_helper",
+          "src_ip": "198.51.100.37",
+          "dst_ip": "",
+          "dst_port": 0,
+          "proto": "",
+          "process.name": "",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 0,
+          "event_code": "4720",
+          "message": ""
+        },
+        {
+          "time": 1764957600000,
+          "ts": "",
+          "class_uid": 3001,
+          "class_name": "Account Change",
+          "activity_name": "Add Member To Group",
+          "source": "windows_security",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "success",
+          "host.name": "dc-01",
+          "actor.user": "svc_helper",
+          "target.user": "svc_helper",
+          "src_ip": "198.51.100.37",
+          "dst_ip": "",
+          "dst_port": 0,
+          "proto": "",
+          "process.name": "",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 0,
+          "event_code": "4732",
+          "message": ""
+        }
+      ]
+    ]
+  }
+}

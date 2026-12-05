@@ -1,0 +1,201 @@
+{
+  "id": "DET-0007",
+  "uuid": "6b9d2e41-7c38-4a05-9f61-3e8a0d7c5b92",
+  "title": "Repeated sudo denials for one operator",
+  "description": "Three or more sudo denials for the same operator on the same host in five minutes, which is how privilege probing looks before it succeeds.",
+  "status": "test",
+  "author": "Andrés Ramírez",
+  "date": "2026-12-05",
+  "severity": "medium",
+  "confidence": "medium",
+  "logsource": {
+    "product": "linux",
+    "service": "auth"
+  },
+  "attack": {
+    "tactics": [
+      "TA0004"
+    ],
+    "techniques": [
+      "T1548.003"
+    ]
+  },
+  "type": "threshold",
+  "selection": [
+    {
+      "field": "event_code",
+      "op": "eq",
+      "value": "sudo_denied"
+    }
+  ],
+  "group_by": [
+    "actor.user",
+    "host.name"
+  ],
+  "aggregate": {
+    "func": "count",
+    "gte": 3,
+    "window_seconds": 300
+  },
+  "response": {
+    "triage": "Ask the operator. Repeated denials are either a sudoers gap or an account exploring its limits.",
+    "runbook": "RB-004",
+    "automation": "notify_only"
+  },
+  "false_positives": [
+    "A new administrator learning which commands are permitted"
+  ],
+  "references": [
+    "https://attack.mitre.org/techniques/T1548/003/"
+  ],
+  "tests": {
+    "true_positive": [
+      [
+        {
+          "time": 1764950400000,
+          "ts": "",
+          "class_uid": 1007,
+          "class_name": "Process Activity",
+          "activity_name": "Privilege Escalation",
+          "source": "linux_auth",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "failure",
+          "host.name": "srv-app-01",
+          "actor.user": "j.mendez",
+          "target.user": "root",
+          "src_ip": "",
+          "dst_ip": "",
+          "dst_port": 0,
+          "proto": "",
+          "process.name": "sudo",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 0,
+          "event_code": "sudo_denied",
+          "message": ""
+        },
+        {
+          "time": 1764950420000,
+          "ts": "",
+          "class_uid": 1007,
+          "class_name": "Process Activity",
+          "activity_name": "Privilege Escalation",
+          "source": "linux_auth",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "failure",
+          "host.name": "srv-app-01",
+          "actor.user": "j.mendez",
+          "target.user": "root",
+          "src_ip": "",
+          "dst_ip": "",
+          "dst_port": 0,
+          "proto": "",
+          "process.name": "sudo",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 0,
+          "event_code": "sudo_denied",
+          "message": ""
+        },
+        {
+          "time": 1764950440000,
+          "ts": "",
+          "class_uid": 1007,
+          "class_name": "Process Activity",
+          "activity_name": "Privilege Escalation",
+          "source": "linux_auth",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "failure",
+          "host.name": "srv-app-01",
+          "actor.user": "j.mendez",
+          "target.user": "root",
+          "src_ip": "",
+          "dst_ip": "",
+          "dst_port": 0,
+          "proto": "",
+          "process.name": "sudo",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 0,
+          "event_code": "sudo_denied",
+          "message": ""
+        },
+        {
+          "time": 1764950460000,
+          "ts": "",
+          "class_uid": 1007,
+          "class_name": "Process Activity",
+          "activity_name": "Privilege Escalation",
+          "source": "linux_auth",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "failure",
+          "host.name": "srv-app-01",
+          "actor.user": "j.mendez",
+          "target.user": "root",
+          "src_ip": "",
+          "dst_ip": "",
+          "dst_port": 0,
+          "proto": "",
+          "process.name": "sudo",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 0,
+          "event_code": "sudo_denied",
+          "message": ""
+        }
+      ]
+    ],
+    "true_negative": [
+      [
+        {
+          "time": 1764950400000,
+          "ts": "",
+          "class_uid": 1007,
+          "class_name": "Process Activity",
+          "activity_name": "Privilege Escalation",
+          "source": "linux_auth",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "failure",
+          "host.name": "srv-app-01",
+          "actor.user": "j.mendez",
+          "target.user": "root",
+          "src_ip": "",
+          "dst_ip": "",
+          "dst_port": 0,
+          "proto": "",
+          "process.name": "sudo",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 0,
+          "event_code": "sudo_denied",
+          "message": ""
+        }
+      ]
+    ]
+  }
+}

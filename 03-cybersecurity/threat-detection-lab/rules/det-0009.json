@@ -1,0 +1,133 @@
+{
+  "id": "DET-0009",
+  "uuid": "1d6e8b02-4a73-4c19-8e5f-7b0a2d9c3f68",
+  "title": "Security or audit service stopped",
+  "description": "A stop of auditd, the log shipper, the host firewall or the agent. Defence impairment usually precedes the activity the adversary does not want recorded. ATT&CK v19 retired T1562 and elevated this behaviour to the Defense Impairment tactic.",
+  "status": "stable",
+  "author": "Andrés Ramírez",
+  "date": "2026-12-05",
+  "severity": "high",
+  "confidence": "high",
+  "logsource": {
+    "product": "linux",
+    "service": "systemd"
+  },
+  "attack": {
+    "tactics": [
+      "TA0112",
+      "TA0040"
+    ],
+    "techniques": [
+      "T1489"
+    ],
+    "revoked": [
+      "T1562.001"
+    ]
+  },
+  "type": "match",
+  "selection": [
+    {
+      "field": "process.name",
+      "op": "eq",
+      "value": "systemd"
+    },
+    {
+      "field": "process.cmdline",
+      "op": "icontains",
+      "value": "Stopped"
+    },
+    {
+      "field": "process.cmdline",
+      "op": "icontains",
+      "value": [
+        "auditd",
+        "rsyslog",
+        "firewalld",
+        "wazuh",
+        "falco",
+        "osquery",
+        "clamav"
+      ]
+    }
+  ],
+  "group_by": [
+    "host.name"
+  ],
+  "response": {
+    "triage": "Correlate with the change window. If unplanned, restart the service and hunt for the activity it stopped seeing.",
+    "runbook": "RB-005",
+    "automation": "restart_service"
+  },
+  "false_positives": [
+    "Planned maintenance and package upgrades"
+  ],
+  "references": [
+    "https://attack.mitre.org/techniques/T1562/001/"
+  ],
+  "tests": {
+    "true_positive": [
+      [
+        {
+          "time": 1764950400000,
+          "ts": "",
+          "class_uid": 1007,
+          "class_name": "Process Activity",
+          "activity_name": "Service State Change",
+          "source": "linux_auth",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "success",
+          "host.name": "srv-app-01",
+          "actor.user": "",
+          "target.user": "",
+          "src_ip": "",
+          "dst_ip": "",
+          "dst_port": 0,
+          "proto": "",
+          "process.name": "systemd",
+          "process.cmdline": "Stopped Security Auditing Service auditd.service",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 0,
+          "event_code": "systemd",
+          "message": ""
+        }
+      ]
+    ],
+    "true_negative": [
+      [
+        {
+          "time": 1764950400000,
+          "ts": "",
+          "class_uid": 1007,
+          "class_name": "Process Activity",
+          "activity_name": "Service State Change",
+          "source": "linux_auth",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "success",
+          "host.name": "srv-app-01",
+          "actor.user": "",
+          "target.user": "",
+          "src_ip": "",
+          "dst_ip": "",
+          "dst_port": 0,
+          "proto": "",
+          "process.name": "systemd",
+          "process.cmdline": "Started Security Auditing Service auditd.service",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 0,
+          "event_code": "systemd",
+          "message": ""
+        }
+      ]
+    ]
+  }
+}

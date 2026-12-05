@@ -1,0 +1,133 @@
+{
+  "id": "DET-0008",
+  "uuid": "8c4f0a16-5b92-4e73-ad28-9f1c6b3e7d40",
+  "title": "Scheduled job modified by a non-platform account",
+  "description": "A crontab write by an account outside the platform automation allowlist, the cheapest persistence mechanism on a Linux host.",
+  "status": "stable",
+  "author": "Andrés Ramírez",
+  "date": "2026-12-05",
+  "severity": "high",
+  "confidence": "medium",
+  "logsource": {
+    "product": "linux",
+    "service": "cron"
+  },
+  "attack": {
+    "tactics": [
+      "TA0003"
+    ],
+    "techniques": [
+      "T1053.003"
+    ]
+  },
+  "type": "match",
+  "selection": [
+    {
+      "field": "event_code",
+      "op": "eq",
+      "value": "crontab"
+    },
+    {
+      "field": "process.cmdline",
+      "op": "icontains",
+      "value": [
+        "REPLACE",
+        "DELETE"
+      ]
+    }
+  ],
+  "filters": [
+    [
+      {
+        "field": "actor.user",
+        "op": "in",
+        "value": [
+          "root",
+          "svc_cfgmgmt",
+          "svc_backup"
+        ]
+      }
+    ]
+  ],
+  "group_by": [
+    "host.name",
+    "actor.user"
+  ],
+  "response": {
+    "triage": "Read the resulting crontab, resolve what it executes and confirm the change request.",
+    "runbook": "RB-003",
+    "automation": "open_ticket"
+  },
+  "false_positives": [
+    "Platform automation accounts, excluded by filters"
+  ],
+  "references": [
+    "https://attack.mitre.org/techniques/T1053/003/"
+  ],
+  "tests": {
+    "true_positive": [
+      [
+        {
+          "time": 1764950400000,
+          "ts": "",
+          "class_uid": 1007,
+          "class_name": "Process Activity",
+          "activity_name": "Scheduled Job Modified",
+          "source": "linux_auth",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "success",
+          "host.name": "srv-app-01",
+          "actor.user": "j.mendez",
+          "target.user": "j.mendez",
+          "src_ip": "",
+          "dst_ip": "",
+          "dst_port": 0,
+          "proto": "",
+          "process.name": "crontab",
+          "process.cmdline": "crontab REPLACE",
+          "file.path": "/etc/crontab",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 0,
+          "event_code": "crontab",
+          "message": ""
+        }
+      ]
+    ],
+    "true_negative": [
+      [
+        {
+          "time": 1764950400000,
+          "ts": "",
+          "class_uid": 1007,
+          "class_name": "Process Activity",
+          "activity_name": "Scheduled Job Modified",
+          "source": "linux_auth",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "success",
+          "host.name": "srv-app-01",
+          "actor.user": "root",
+          "target.user": "",
+          "src_ip": "",
+          "dst_ip": "",
+          "dst_port": 0,
+          "proto": "",
+          "process.name": "crontab",
+          "process.cmdline": "crontab REPLACE",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 0,
+          "event_code": "crontab",
+          "message": ""
+        }
+      ]
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+# Runs one detection cycle. Install under /etc/systemd/system/ together with
+# the timer. Credentials come from an environment file readable only by root.
+[Unit]
+Description=Threat Detection Lab cycle
+Documentation=https://github.com/andres7R/enterprise-it-engineering
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=detection
+Group=detection
+WorkingDirectory=/opt/detection-lab
+EnvironmentFile=-/etc/detection-lab/secrets.env
+ExecStart=/usr/bin/python3 /opt/detection-lab/detection_engine.py run \
+    --linux-auth /var/log/auth.log \
+    --web-access /var/log/nginx/access.log \
+    --firewall /var/log/collector/firewall.jsonl \
+    --assets /etc/detection-lab/assets.json \
+    --suppressions /etc/detection-lab/suppressions.json \
+    --integrations /etc/detection-lab/integrations.json \
+    --output /var/lib/detection-lab/reports/%i \
+    --open-cases --send
+# Exit code 2 means findings were produced, which is a successful run.
+SuccessExitStatus=0 2
+TimeoutStartSec=600
+
+# Least privilege: the unit reads logs and writes one directory.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+CapabilityBoundingSet=
+ReadWritePaths=/var/lib/detection-lab
+ReadOnlyPaths=/opt/detection-lab /etc/detection-lab
+
+[Install]
+WantedBy=multi-user.target

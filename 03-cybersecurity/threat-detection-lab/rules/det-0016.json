@@ -1,0 +1,181 @@
+{
+  "id": "DET-0016",
+  "uuid": "4d9a2b65-7f38-4c01-8e54-3b7d1a6c9e02",
+  "title": "Privileged account authenticating from an unseen network",
+  "description": "A successful privileged logon from a source address never observed for that account during the learning period of the dataset. The baseline is dataset-relative and documented as such.",
+  "status": "experimental",
+  "author": "Andrés Ramírez",
+  "date": "2026-12-05",
+  "severity": "medium",
+  "confidence": "low",
+  "logsource": {
+    "product": "any",
+    "service": "authentication"
+  },
+  "attack": {
+    "tactics": [
+      "TA0001"
+    ],
+    "techniques": [
+      "T1078.003"
+    ]
+  },
+  "type": "first_seen",
+  "selection": [
+    {
+      "field": "class_uid",
+      "op": "eq",
+      "value": 3002
+    },
+    {
+      "field": "outcome",
+      "op": "eq",
+      "value": "success"
+    },
+    {
+      "field": "src_ip",
+      "op": "exists"
+    }
+  ],
+  "group_by": [
+    "actor.user"
+  ],
+  "baseline": {
+    "field": "src_ip",
+    "learn_seconds": 1800
+  },
+  "response": {
+    "triage": "Confirm the location with the account owner. A first-seen address alone is weak evidence and should be correlated before it reaches an analyst queue.",
+    "runbook": "RB-002",
+    "automation": "notify_only"
+  },
+  "false_positives": [
+    "Remote work, travel, and dynamic residential addressing",
+    "A short learning period, which makes everything first-seen"
+  ],
+  "references": [
+    "https://attack.mitre.org/techniques/T1078/003/"
+  ],
+  "tests": {
+    "true_positive": [
+      [
+        {
+          "time": 1764950400000,
+          "ts": "",
+          "class_uid": 3002,
+          "class_name": "Authentication",
+          "activity_name": "Logon",
+          "source": "linux_auth",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "success",
+          "host.name": "srv-app-01",
+          "actor.user": "a.torres",
+          "target.user": "",
+          "src_ip": "10.20.5.30",
+          "dst_ip": "",
+          "dst_port": 22,
+          "proto": "tcp",
+          "process.name": "sshd",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 0,
+          "event_code": "sshd_accepted",
+          "message": ""
+        },
+        {
+          "time": 1764954000000,
+          "ts": "",
+          "class_uid": 3002,
+          "class_name": "Authentication",
+          "activity_name": "Logon",
+          "source": "linux_auth",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "success",
+          "host.name": "srv-app-01",
+          "actor.user": "a.torres",
+          "target.user": "",
+          "src_ip": "198.51.100.37",
+          "dst_ip": "",
+          "dst_port": 22,
+          "proto": "tcp",
+          "process.name": "sshd",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 0,
+          "event_code": "sshd_accepted",
+          "message": ""
+        }
+      ]
+    ],
+    "true_negative": [
+      [
+        {
+          "time": 1764950400000,
+          "ts": "",
+          "class_uid": 3002,
+          "class_name": "Authentication",
+          "activity_name": "Logon",
+          "source": "linux_auth",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "success",
+          "host.name": "srv-app-01",
+          "actor.user": "a.torres",
+          "target.user": "",
+          "src_ip": "10.20.5.30",
+          "dst_ip": "",
+          "dst_port": 22,
+          "proto": "tcp",
+          "process.name": "sshd",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 0,
+          "event_code": "sshd_accepted",
+          "message": ""
+        },
+        {
+          "time": 1764950460000,
+          "ts": "",
+          "class_uid": 3002,
+          "class_name": "Authentication",
+          "activity_name": "Logon",
+          "source": "linux_auth",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "success",
+          "host.name": "srv-app-01",
+          "actor.user": "a.torres",
+          "target.user": "",
+          "src_ip": "10.20.5.30",
+          "dst_ip": "",
+          "dst_port": 22,
+          "proto": "tcp",
+          "process.name": "sshd",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 0,
+          "event_code": "sshd_accepted",
+          "message": ""
+        }
+      ]
+    ]
+  }
+}

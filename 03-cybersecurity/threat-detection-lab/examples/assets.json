@@ -1,0 +1,37 @@
+{
+  "srv-web-01": {
+    "criticality": "high",
+    "exposure": "internet",
+    "environment": "production",
+    "owner": "platform-team",
+    "business_service": "public portal"
+  },
+  "srv-app-01": {
+    "criticality": "high",
+    "exposure": "dmz",
+    "environment": "production",
+    "owner": "platform-team",
+    "business_service": "billing api"
+  },
+  "srv-db-01": {
+    "criticality": "critical",
+    "exposure": "internal",
+    "environment": "production",
+    "owner": "data-team",
+    "business_service": "billing database"
+  },
+  "dc-01": {
+    "criticality": "critical",
+    "exposure": "internal",
+    "environment": "production",
+    "owner": "identity-team",
+    "business_service": "directory services"
+  },
+  "fw-edge-01": {
+    "criticality": "high",
+    "exposure": "internet",
+    "environment": "production",
+    "owner": "network-team",
+    "business_service": "perimeter"
+  }
+}

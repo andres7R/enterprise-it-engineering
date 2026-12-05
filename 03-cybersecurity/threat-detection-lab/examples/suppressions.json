@@ -1,0 +1,31 @@
+[
+  {
+    "id": "SUP-001",
+    "rule_ids": [
+      "DET-0011",
+      "DET-0012"
+    ],
+    "predicate": {
+      "field": "src_ip",
+      "op": "eq",
+      "value": "192.0.2.50"
+    },
+    "reason": "Authorized external assessment window, engagement LAB-2026-11",
+    "approved_by": "security-lead",
+    "expires": "2027-06-30"
+  },
+  {
+    "id": "SUP-002",
+    "rule_ids": [
+      "DET-0007"
+    ],
+    "predicate": {
+      "field": "host.name",
+      "op": "eq",
+      "value": "srv-lab-99"
+    },
+    "reason": "Decommissioned training host, sudoers intentionally incomplete",
+    "approved_by": "security-lead",
+    "expires": "2026-09-30"
+  }
+]
