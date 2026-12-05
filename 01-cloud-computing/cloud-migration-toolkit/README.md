@@ -1,18 +1,27 @@
 # Cloud Migration Toolkit
 
-**Project 001 · MVP v0.1.0 · Andrés Ramírez**
+**Project 001 · v0.2.0 · Andrés Ramírez**
 
 [Español](README.es.md) · [Architecture](docs/architecture.md) · [Portfolio](../../README.md)
 
 Offline VMware-to-OpenStack planning assessment. No live connections, credentials or infrastructure changes. All fixtures are independently generated with documentation-only IP ranges.
 
-## Quick start
+## Migration Studio
+
+Interactive local dashboard with quota controls, synthetic CSV upload, capacity visualization, filters, dependency-aware wave planning and report downloads. See the [operator guide](docs/studio.md).
+
+```bash
+python -m pip install -r requirements-studio.txt
+python -m streamlit run studio.py
+```
+
+## CLI quick start
 
 Python 3.10+; no third-party dependencies. From this project directory:
 
 ```bash
 python migration_toolkit.py --vms examples/vms.csv --flavors examples/flavors.csv --networks examples/networks.csv --quotas examples/quotas.json --output reports
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -p 'test_toolkit.py' -v
 ```
 
 ## Inputs and results

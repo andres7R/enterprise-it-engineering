@@ -1,0 +1,3 @@
+vm_id,depends_on
+lab-app-01,lab-db-01
+lab-web-01,lab-app-01
