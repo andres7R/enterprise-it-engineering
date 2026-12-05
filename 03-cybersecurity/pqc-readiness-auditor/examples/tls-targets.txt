@@ -1,0 +1,4 @@
+# Endpoints to probe. Only add systems you are authorized to connect to.
+# scan-tls refuses to run without --authorized.
+# localhost:8443
+# bastion.lab.example:22

@@ -1,0 +1,6 @@
+{
+  "data_lifetime_years": 10,
+  "migration_years": 2.5,
+  "threat_year": 2035,
+  "notes": "Billing records carry a ten-year retention obligation, so traffic protecting them today must stay confidential past the NIST disallowance date. Migration effort is estimated from the 2026 inventory, not from a vendor's claim."
+}
