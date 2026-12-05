@@ -1,0 +1,9 @@
+name: Project proposal
+description: Propose an engineering project
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective and acceptance criteria
+    validations:
+      required: true
