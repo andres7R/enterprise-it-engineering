@@ -1,0 +1,12 @@
+[Unit]
+Description=Daily exposure assessment
+
+[Timer]
+# Early enough that the backlog is ready before the morning stand-up, late
+# enough that the overnight scan has finished.
+OnCalendar=*-*-* 05:40:00 UTC
+RandomizedDelaySec=600
+Persistent=true
+
+[Install]
+WantedBy=timers.target

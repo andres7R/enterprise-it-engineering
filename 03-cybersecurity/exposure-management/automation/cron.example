@@ -1,0 +1,22 @@
+# Exposure management, cron variant. Install as /etc/cron.d/exposure-management.
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+MAILTO=security@example.invalid
+
+# Refresh the public feeds once a day. KEV and EPSS both publish daily.
+10 5 * * * exposure /usr/bin/python3 \
+  /opt/exposure-management/exposure_management.py feeds \
+  --cache /var/lib/exposure-management/cache --refresh \
+  --scanner /var/lib/exposure-management/input/scanner-export.csv \
+  >> /var/log/exposure-management.log 2>&1
+
+# Assess, plan and deliver. Exit 2 and 3 are results, not failures.
+40 5 * * * exposure set -a; . /etc/exposure-management/secrets.env; set +a; \
+  /usr/bin/python3 /opt/exposure-management/exposure_management.py assess \
+  --scanner /var/lib/exposure-management/input/scanner-export.csv \
+  --assets /etc/exposure-management/assets.json \
+  --exceptions /etc/exposure-management/exceptions.json \
+  --cache /var/lib/exposure-management/cache \
+  --integrations /etc/exposure-management/integrations.json \
+  --output /var/lib/exposure-management/reports/$(date -u +\%Y\%m\%d) \
+  --open-cases --send >> /var/log/exposure-management.log 2>&1 || true
