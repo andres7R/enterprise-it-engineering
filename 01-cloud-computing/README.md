@@ -2,9 +2,9 @@
 
 Maintainer: Andrés Ramírez.
 
-All projects below are planned.
+One MVP implemented; three projects planned.
 
-- [ ] Cloud Migration Toolkit
+- [x] [Cloud Migration Toolkit MVP](cloud-migration-toolkit/README.md)
 - [ ] OpenStack Deployment Automation
 - [ ] Azure Security Assessment
 - [ ] Multi-Cloud Cost Analyzer

@@ -1,6 +1,6 @@
 # Cloud Migration Toolkit
 
-Status: planned design only.
+Status: offline MVP implemented. See [project documentation](../01-cloud-computing/cloud-migration-toolkit/README.md).
 
 ## Objective
 
