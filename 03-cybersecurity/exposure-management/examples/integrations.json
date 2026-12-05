@@ -1,0 +1,36 @@
+{
+  "elastic": {
+    "enabled": true,
+    "url": "https://elastic.lab.example:9200",
+    "index": "exposure-findings-%Y.%m",
+    "auth": {
+      "type": "api_key",
+      "value": "${env:ELASTIC_API_KEY}"
+    },
+    "min_outcome": "Attend"
+  },
+  "slack": {
+    "enabled": true,
+    "webhook_url": "${env:SLACK_WEBHOOK_URL}"
+  },
+  "teams": {
+    "enabled": false,
+    "webhook_url": "${env:TEAMS_WEBHOOK_URL}"
+  },
+  "jira": {
+    "enabled": true,
+    "url": "https://lab.atlassian.net",
+    "project_key": "VULN",
+    "issue_type": "Task",
+    "email": "${env:JIRA_EMAIL}",
+    "api_token": "${env:JIRA_API_TOKEN}"
+  },
+  "servicenow": {
+    "enabled": false,
+    "instance": "lab",
+    "table": "change_request",
+    "user": "${env:SNOW_USER}",
+    "password": "${env:SNOW_PASSWORD}",
+    "assignment_group": "Platform Engineering"
+  }
+}

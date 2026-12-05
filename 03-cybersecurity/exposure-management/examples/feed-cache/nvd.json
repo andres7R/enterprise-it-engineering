@@ -1,0 +1,172 @@
+{
+  "count": 15,
+  "records": {
+    "CVE-2026-90001": {
+      "cve": "CVE-2026-90001",
+      "cwe": [
+        "CWE-287"
+      ],
+      "description": "Synthetic record for laboratory use.",
+      "last_modified": "2026-12-01T00:00:00.000",
+      "published": "2026-10-01T00:00:00.000",
+      "status": "Analyzed",
+      "vectors": {}
+    },
+    "CVE-2026-90002": {
+      "cve": "CVE-2026-90002",
+      "cwe": [
+        "CWE-94"
+      ],
+      "description": "Synthetic record for laboratory use.",
+      "last_modified": "2026-12-01T00:00:00.000",
+      "published": "2026-10-01T00:00:00.000",
+      "status": "Analyzed",
+      "vectors": {}
+    },
+    "CVE-2026-90003": {
+      "cve": "CVE-2026-90003",
+      "cwe": [
+        "CWE-269"
+      ],
+      "description": "Synthetic record for laboratory use.",
+      "last_modified": "2026-12-01T00:00:00.000",
+      "published": "2026-10-01T00:00:00.000",
+      "status": "Analyzed",
+      "vectors": {}
+    },
+    "CVE-2026-90004": {
+      "cve": "CVE-2026-90004",
+      "cwe": [
+        "CWE-502"
+      ],
+      "description": "Synthetic record for laboratory use.",
+      "last_modified": "2026-12-01T00:00:00.000",
+      "published": "2026-10-01T00:00:00.000",
+      "status": "Analyzed",
+      "vectors": {}
+    },
+    "CVE-2026-90005": {
+      "cve": "CVE-2026-90005",
+      "cwe": [
+        "CWE-78"
+      ],
+      "description": "Synthetic record for laboratory use.",
+      "last_modified": "2026-12-01T00:00:00.000",
+      "published": "2026-10-01T00:00:00.000",
+      "status": "Analyzed",
+      "vectors": {}
+    },
+    "CVE-2026-90006": {
+      "cve": "CVE-2026-90006",
+      "cwe": [
+        "CWE-502"
+      ],
+      "description": "Synthetic record for laboratory use.",
+      "last_modified": "2026-12-01T00:00:00.000",
+      "published": "2026-10-01T00:00:00.000",
+      "status": "Analyzed",
+      "vectors": {
+        "3.1": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+      }
+    },
+    "CVE-2026-90007": {
+      "cve": "CVE-2026-90007",
+      "cwe": [
+        "CWE-77"
+      ],
+      "description": "Synthetic record for laboratory use.",
+      "last_modified": "2026-12-01T00:00:00.000",
+      "published": "2026-10-01T00:00:00.000",
+      "status": "Analyzed",
+      "vectors": {}
+    },
+    "CVE-2026-90008": {
+      "cve": "CVE-2026-90008",
+      "cwe": [
+        "CWE-400"
+      ],
+      "description": "Synthetic record for laboratory use.",
+      "last_modified": "2026-12-01T00:00:00.000",
+      "published": "2026-10-01T00:00:00.000",
+      "status": "Analyzed",
+      "vectors": {}
+    },
+    "CVE-2026-90009": {
+      "cve": "CVE-2026-90009",
+      "cwe": [
+        "CWE-200"
+      ],
+      "description": "Synthetic record for laboratory use.",
+      "last_modified": "2026-12-01T00:00:00.000",
+      "published": "2026-10-01T00:00:00.000",
+      "status": "Analyzed",
+      "vectors": {}
+    },
+    "CVE-2026-90010": {
+      "cve": "CVE-2026-90010",
+      "cwe": [
+        "CWE-79"
+      ],
+      "description": "Synthetic record for laboratory use.",
+      "last_modified": "2026-12-01T00:00:00.000",
+      "published": "2026-10-01T00:00:00.000",
+      "status": "Analyzed",
+      "vectors": {}
+    },
+    "CVE-2026-90011": {
+      "cve": "CVE-2026-90011",
+      "cwe": [
+        "CWE-757"
+      ],
+      "description": "Synthetic record for laboratory use.",
+      "last_modified": "2026-12-01T00:00:00.000",
+      "published": "2026-10-01T00:00:00.000",
+      "status": "Analyzed",
+      "vectors": {}
+    },
+    "CVE-2026-90012": {
+      "cve": "CVE-2026-90012",
+      "cwe": [
+        "CWE-502"
+      ],
+      "description": "Synthetic record for laboratory use.",
+      "last_modified": "2026-12-01T00:00:00.000",
+      "published": "2026-10-01T00:00:00.000",
+      "status": "Analyzed",
+      "vectors": {}
+    },
+    "CVE-2026-90013": {
+      "cve": "CVE-2026-90013",
+      "cwe": [
+        "CWE-248"
+      ],
+      "description": "Synthetic record for laboratory use.",
+      "last_modified": "2026-12-01T00:00:00.000",
+      "published": "2026-10-01T00:00:00.000",
+      "status": "Analyzed",
+      "vectors": {}
+    },
+    "CVE-2026-90014": {
+      "cve": "CVE-2026-90014",
+      "cwe": [
+        "CWE-22"
+      ],
+      "description": "Synthetic record for laboratory use.",
+      "last_modified": "2026-12-01T00:00:00.000",
+      "published": "2026-10-01T00:00:00.000",
+      "status": "Analyzed",
+      "vectors": {}
+    },
+    "CVE-2026-90015": {
+      "cve": "CVE-2026-90015",
+      "cwe": [
+        "CWE-269"
+      ],
+      "description": "Synthetic record for laboratory use.",
+      "last_modified": "2026-12-01T00:00:00.000",
+      "published": "2026-10-01T00:00:00.000",
+      "status": "Analyzed",
+      "vectors": {}
+    }
+  }
+}

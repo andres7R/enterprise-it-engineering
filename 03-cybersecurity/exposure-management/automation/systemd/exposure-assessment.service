@@ -1,0 +1,44 @@
+# Daily exposure assessment. Install with the timer under /etc/systemd/system/.
+[Unit]
+Description=Exposure assessment cycle
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=exposure
+Group=exposure
+WorkingDirectory=/opt/exposure-management
+EnvironmentFile=-/etc/exposure-management/secrets.env
+# Refresh the feeds first; the assessment then reads the cache, so a feed
+# outage degrades the result instead of failing the run.
+ExecStartPre=/usr/bin/python3 /opt/exposure-management/exposure_management.py \
+    feeds --cache /var/lib/exposure-management/cache --refresh \
+    --scanner /var/lib/exposure-management/input/scanner-export.csv
+ExecStart=/usr/bin/python3 /opt/exposure-management/exposure_management.py \
+    assess --scanner /var/lib/exposure-management/input/scanner-export.csv \
+    --sbom /var/lib/exposure-management/input/sbom.cdx.json \
+    --assets /etc/exposure-management/assets.json \
+    --exceptions /etc/exposure-management/exceptions.json \
+    --cache /var/lib/exposure-management/cache \
+    --integrations /etc/exposure-management/integrations.json \
+    --output /var/lib/exposure-management/reports/%i \
+    --open-cases --send
+# 2 means action is required, 3 means items are overdue. Both are successful
+# runs that produced a result; only 1 is a failure.
+SuccessExitStatus=0 2 3
+TimeoutStartSec=1800
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+CapabilityBoundingSet=
+ReadWritePaths=/var/lib/exposure-management
+ReadOnlyPaths=/opt/exposure-management /etc/exposure-management
+
+[Install]
+WantedBy=multi-user.target

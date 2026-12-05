@@ -1,0 +1,11 @@
+{
+  "count": 2,
+  "records": {
+    "PyPI:requests@2.25.1": [
+      "GHSA-lab-0001"
+    ],
+    "npm:lodash@4.17.15": [
+      "GHSA-lab-0002"
+    ]
+  }
+}

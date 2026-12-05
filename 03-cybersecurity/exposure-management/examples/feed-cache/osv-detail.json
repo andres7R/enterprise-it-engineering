@@ -1,0 +1,27 @@
+{
+  "count": 2,
+  "records": {
+    "GHSA-lab-0001": {
+      "aliases": [
+        "CVE-2026-90016"
+      ],
+      "fixed_versions": [
+        "2.32.0"
+      ],
+      "published": "2026-06-14T00:00:00Z",
+      "severity": [],
+      "summary": "HTTP library leaks credentials on redirect"
+    },
+    "GHSA-lab-0002": {
+      "aliases": [
+        "CVE-2026-90017"
+      ],
+      "fixed_versions": [
+        "4.17.21"
+      ],
+      "published": "2026-05-02T00:00:00Z",
+      "severity": [],
+      "summary": "Prototype pollution in utility library"
+    }
+  }
+}
