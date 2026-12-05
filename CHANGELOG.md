@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 — Migration Studio
+
+- Interactive local dashboard, dependency-aware wave planning and export.
+- Synthetic demo, operator guide and automated dashboard tests.
+
 ## 0.2.0 — Cloud Migration Toolkit MVP
 
 - Offline Python CLI, synthetic fixtures, JSON/CSV reports, unit tests and CI.
