@@ -1,0 +1,112 @@
+{
+  "id": "DET-0010",
+  "uuid": "3f2a7d59-8c04-4b61-9d37-5e1b8a0c6f24",
+  "title": "Windows audit log cleared",
+  "description": "Event 1102 is written once, by the act of clearing the log. There is no benign bulk-clear workflow on a monitored server.",
+  "status": "stable",
+  "author": "Andrés Ramírez",
+  "date": "2026-12-05",
+  "severity": "critical",
+  "confidence": "high",
+  "logsource": {
+    "product": "windows",
+    "service": "security"
+  },
+  "attack": {
+    "tactics": [
+      "TA0005",
+      "TA0112"
+    ],
+    "techniques": [
+      "T1070.001"
+    ]
+  },
+  "type": "match",
+  "selection": [
+    {
+      "field": "event_code",
+      "op": "eq",
+      "value": "1102"
+    }
+  ],
+  "group_by": [
+    "host.name"
+  ],
+  "response": {
+    "triage": "Preserve the host, pull the shipped copy of the log from the SIEM and reconstruct the gap from forwarded events.",
+    "runbook": "RB-005",
+    "automation": "isolate_host"
+  },
+  "false_positives": [
+    "Log rotation performed by an administrator, which still needs a change record"
+  ],
+  "references": [
+    "https://attack.mitre.org/techniques/T1070/001/"
+  ],
+  "tests": {
+    "true_positive": [
+      [
+        {
+          "time": 1764950400000,
+          "ts": "",
+          "class_uid": 3001,
+          "class_name": "Account Change",
+          "activity_name": "Audit Log Cleared",
+          "source": "windows_security",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "success",
+          "host.name": "dc-01",
+          "actor.user": "a.torres",
+          "target.user": "-",
+          "src_ip": "198.51.100.37",
+          "dst_ip": "",
+          "dst_port": 0,
+          "proto": "",
+          "process.name": "",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 0,
+          "event_code": "1102",
+          "message": ""
+        }
+      ]
+    ],
+    "true_negative": [
+      [
+        {
+          "time": 1764950400000,
+          "ts": "",
+          "class_uid": 3002,
+          "class_name": "Authentication",
+          "activity_name": "Logon",
+          "source": "windows_security",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "success",
+          "host.name": "dc-01",
+          "actor.user": "a.torres",
+          "target.user": "a.torres",
+          "src_ip": "198.51.100.37",
+          "dst_ip": "",
+          "dst_port": 0,
+          "proto": "",
+          "process.name": "",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 0,
+          "event_code": "4624",
+          "message": ""
+        }
+      ]
+    ]
+  }
+}

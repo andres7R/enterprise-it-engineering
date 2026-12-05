@@ -1,0 +1,253 @@
+{
+  "id": "DET-0015",
+  "uuid": "2c7f3a90-5e14-4b68-9d02-8a1c6b4e7f39",
+  "title": "Large outbound transfer to an external destination",
+  "description": "More than fifty megabytes egressing from one internal source to one external destination inside ten minutes, excluding corporate ranges. Volume aggregation is what distinguishes exfiltration from ordinary sessions.",
+  "status": "test",
+  "author": "Andrés Ramírez",
+  "date": "2026-12-05",
+  "severity": "high",
+  "confidence": "low",
+  "logsource": {
+    "product": "firewall",
+    "service": "session"
+  },
+  "attack": {
+    "tactics": [
+      "TA0010"
+    ],
+    "techniques": [
+      "T1048"
+    ]
+  },
+  "type": "threshold",
+  "selection": [
+    {
+      "field": "class_uid",
+      "op": "eq",
+      "value": 4001
+    },
+    {
+      "field": "outcome",
+      "op": "eq",
+      "value": "allowed"
+    },
+    {
+      "field": "bytes_out",
+      "op": "gt",
+      "value": 0
+    }
+  ],
+  "filters": [
+    [
+      {
+        "field": "dst_ip",
+        "op": "cidr",
+        "value": [
+          "10.0.0.0/8",
+          "172.16.0.0/12",
+          "192.168.0.0/16"
+        ]
+      }
+    ]
+  ],
+  "group_by": [
+    "src_ip",
+    "dst_ip"
+  ],
+  "aggregate": {
+    "func": "sum",
+    "field": "bytes_out",
+    "gte": 52428800,
+    "window_seconds": 600
+  },
+  "response": {
+    "triage": "Identify the process and the destination reputation. Compare against the asset's seven-day egress baseline before escalating.",
+    "runbook": "RB-007",
+    "automation": "open_ticket"
+  },
+  "false_positives": [
+    "Backup and replication targets, software mirrors and cloud storage endpoints, which belong in filters"
+  ],
+  "references": [
+    "https://attack.mitre.org/techniques/T1048/"
+  ],
+  "tests": {
+    "true_positive": [
+      [
+        {
+          "time": 1764950400000,
+          "ts": "",
+          "class_uid": 4001,
+          "class_name": "Network Activity",
+          "activity_name": "Traffic",
+          "source": "firewall",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "allowed",
+          "host.name": "fw-edge-01",
+          "actor.user": "",
+          "target.user": "",
+          "src_ip": "10.20.5.30",
+          "dst_ip": "203.0.113.77",
+          "dst_port": 443,
+          "proto": "tcp",
+          "process.name": "",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 20000000,
+          "event_code": "allow",
+          "message": ""
+        },
+        {
+          "time": 1764950460000,
+          "ts": "",
+          "class_uid": 4001,
+          "class_name": "Network Activity",
+          "activity_name": "Traffic",
+          "source": "firewall",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "allowed",
+          "host.name": "fw-edge-01",
+          "actor.user": "",
+          "target.user": "",
+          "src_ip": "10.20.5.30",
+          "dst_ip": "203.0.113.77",
+          "dst_port": 443,
+          "proto": "tcp",
+          "process.name": "",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 20000000,
+          "event_code": "allow",
+          "message": ""
+        },
+        {
+          "time": 1764950520000,
+          "ts": "",
+          "class_uid": 4001,
+          "class_name": "Network Activity",
+          "activity_name": "Traffic",
+          "source": "firewall",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "allowed",
+          "host.name": "fw-edge-01",
+          "actor.user": "",
+          "target.user": "",
+          "src_ip": "10.20.5.30",
+          "dst_ip": "203.0.113.77",
+          "dst_port": 443,
+          "proto": "tcp",
+          "process.name": "",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 20000000,
+          "event_code": "allow",
+          "message": ""
+        }
+      ]
+    ],
+    "true_negative": [
+      [
+        {
+          "time": 1764950400000,
+          "ts": "",
+          "class_uid": 4001,
+          "class_name": "Network Activity",
+          "activity_name": "Traffic",
+          "source": "firewall",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "allowed",
+          "host.name": "fw-edge-01",
+          "actor.user": "",
+          "target.user": "",
+          "src_ip": "10.20.5.30",
+          "dst_ip": "10.20.9.9",
+          "dst_port": 443,
+          "proto": "tcp",
+          "process.name": "",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 40000000,
+          "event_code": "allow",
+          "message": ""
+        },
+        {
+          "time": 1764950460000,
+          "ts": "",
+          "class_uid": 4001,
+          "class_name": "Network Activity",
+          "activity_name": "Traffic",
+          "source": "firewall",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "allowed",
+          "host.name": "fw-edge-01",
+          "actor.user": "",
+          "target.user": "",
+          "src_ip": "10.20.5.30",
+          "dst_ip": "10.20.9.9",
+          "dst_port": 443,
+          "proto": "tcp",
+          "process.name": "",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 40000000,
+          "event_code": "allow",
+          "message": ""
+        },
+        {
+          "time": 1764950520000,
+          "ts": "",
+          "class_uid": 4001,
+          "class_name": "Network Activity",
+          "activity_name": "Traffic",
+          "source": "firewall",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "allowed",
+          "host.name": "fw-edge-01",
+          "actor.user": "",
+          "target.user": "",
+          "src_ip": "10.20.5.30",
+          "dst_ip": "10.20.9.9",
+          "dst_port": 443,
+          "proto": "tcp",
+          "process.name": "",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "",
+          "http.path": "",
+          "http.status": 0,
+          "http.user_agent": "",
+          "bytes_out": 40000000,
+          "event_code": "allow",
+          "message": ""
+        }
+      ]
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "DET-0012",
+  "uuid": "7d3b9e05-1c48-4a72-8f60-4b2d7c1a9e36",
+  "title": "Path traversal or local file inclusion probing",
+  "description": "A request whose path carries traversal sequences or a known sensitive target, in raw or percent-encoded form.",
+  "status": "stable",
+  "author": "Andrés Ramírez",
+  "date": "2026-12-05",
+  "severity": "medium",
+  "confidence": "high",
+  "logsource": {
+    "product": "web",
+    "service": "access"
+  },
+  "attack": {
+    "tactics": [
+      "TA0001",
+      "TA0007"
+    ],
+    "techniques": [
+      "T1190",
+      "T1083"
+    ]
+  },
+  "type": "match",
+  "selection": [
+    {
+      "field": "class_uid",
+      "op": "eq",
+      "value": 4002
+    },
+    {
+      "field": "http.path",
+      "op": "regex",
+      "value": [
+        "\\.\\./",
+        "%2e%2e",
+        "/etc/passwd",
+        "/proc/self/environ",
+        "\\.\\.%2f"
+      ]
+    }
+  ],
+  "group_by": [
+    "src_ip",
+    "host.name"
+  ],
+  "response": {
+    "triage": "Check the response status and size. A 200 with a body means the traversal worked; escalate to incident.",
+    "runbook": "RB-006",
+    "automation": "block_source_ip"
+  },
+  "false_positives": [
+    "Security scanners under an authorized engagement",
+    "Badly written clients that build relative paths"
+  ],
+  "references": [
+    "https://attack.mitre.org/techniques/T1083/"
+  ],
+  "tests": {
+    "true_positive": [
+      [
+        {
+          "time": 1764950400000,
+          "ts": "",
+          "class_uid": 4002,
+          "class_name": "HTTP Activity",
+          "activity_name": "HTTP Request",
+          "source": "web_access",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "success",
+          "host.name": "srv-web-01",
+          "actor.user": "",
+          "target.user": "",
+          "src_ip": "198.51.100.37",
+          "dst_ip": "",
+          "dst_port": 443,
+          "proto": "tcp",
+          "process.name": "",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "GET",
+          "http.path": "/app?file=../../../../etc/passwd",
+          "http.status": 200,
+          "http.user_agent": "curl/8.6.0",
+          "bytes_out": 120,
+          "event_code": "200",
+          "message": ""
+        }
+      ]
+    ],
+    "true_negative": [
+      [
+        {
+          "time": 1764950400000,
+          "ts": "",
+          "class_uid": 4002,
+          "class_name": "HTTP Activity",
+          "activity_name": "HTTP Request",
+          "source": "web_access",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "success",
+          "host.name": "srv-web-01",
+          "actor.user": "",
+          "target.user": "",
+          "src_ip": "198.51.100.37",
+          "dst_ip": "",
+          "dst_port": 443,
+          "proto": "tcp",
+          "process.name": "",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "GET",
+          "http.path": "/static/app.js",
+          "http.status": 200,
+          "http.user_agent": "curl/8.6.0",
+          "bytes_out": 120,
+          "event_code": "200",
+          "message": ""
+        }
+      ]
+    ]
+  }
+}

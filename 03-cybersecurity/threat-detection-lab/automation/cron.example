@@ -1,0 +1,22 @@
+# Threat Detection Lab, cron variant for hosts without systemd timers.
+# Install as /etc/cron.d/detection-lab, owned by root, mode 0644.
+# Secrets belong in the referenced environment file, never on this line.
+
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+MAILTO=soc@example.invalid
+
+*/15 * * * * detection set -a; . /etc/detection-lab/secrets.env; set +a; \
+  /usr/bin/python3 /opt/detection-lab/detection_engine.py run \
+  --linux-auth /var/log/auth.log \
+  --web-access /var/log/nginx/access.log \
+  --assets /etc/detection-lab/assets.json \
+  --suppressions /etc/detection-lab/suppressions.json \
+  --integrations /etc/detection-lab/integrations.json \
+  --output /var/lib/detection-lab/reports/$(date -u +\%Y\%m\%dT\%H\%M) \
+  --open-cases --send >> /var/log/detection-lab.log 2>&1
+
+# Weekly: regenerate platform content and the coverage layer for review.
+17 6 * * 1 detection /usr/bin/python3 \
+  /opt/detection-lab/detection_engine.py export --format all \
+  --output /var/lib/detection-lab/build >> /var/log/detection-lab.log 2>&1

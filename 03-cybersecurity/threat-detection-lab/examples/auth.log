@@ -1,0 +1,28 @@
+Dec  5 08:00:11 srv-app-01 sshd[1041]: Accepted publickey for svc_cfgmgmt from 10.20.5.11 port 51022 ssh2
+Dec  5 08:00:12 srv-app-01 sudo[1042]: svc_cfgmgmt : TTY=unknown ; PWD=/ ; USER=root ; COMMAND=/usr/bin/ansible-playbook /opt/cfg/hardening.yml
+Dec  5 08:05:03 srv-app-01 crontab[1077]: (root) REPLACE (root)
+Dec  5 09:00:05 srv-app-01 sshd[2011]: Accepted password for a.torres from 10.20.5.30 port 49180 ssh2
+Dec  5 09:10:41 srv-db-01 sshd[2033]: Accepted publickey for svc_backup from 10.20.5.11 port 50122 ssh2
+Dec  5 09:12:02 srv-app-01 sudo[2040]: a.torres : TTY=pts/0 ; PWD=/home/a.torres ; USER=root ; COMMAND=/usr/bin/systemctl status nginx
+Dec  5 10:20:00 srv-app-01 sshd[3100]: Failed password for svc_backup from 198.51.100.37 port 40000 ssh2
+Dec  5 10:20:06 srv-app-01 sshd[3101]: Failed password for svc_backup from 198.51.100.37 port 40001 ssh2
+Dec  5 10:20:12 srv-app-01 sshd[3102]: Failed password for svc_backup from 198.51.100.37 port 40002 ssh2
+Dec  5 10:20:18 srv-app-01 sshd[3103]: Failed password for svc_backup from 198.51.100.37 port 40003 ssh2
+Dec  5 10:20:24 srv-app-01 sshd[3104]: Failed password for svc_backup from 198.51.100.37 port 40004 ssh2
+Dec  5 10:20:30 srv-app-01 sshd[3105]: Failed password for svc_backup from 198.51.100.37 port 40005 ssh2
+Dec  5 10:20:36 srv-app-01 sshd[3106]: Failed password for svc_backup from 198.51.100.37 port 40006 ssh2
+Dec  5 10:20:44 srv-app-01 sshd[3110]: Failed password for invalid user admin from 198.51.100.37 port 40100 ssh2
+Dec  5 10:21:03 srv-app-01 sshd[3115]: Accepted password for svc_backup from 198.51.100.37 port 40123 ssh2
+Dec  5 10:30:07 srv-app-01 sshd[3220]: Accepted password for a.torres from 198.51.100.37 port 40777 ssh2
+Dec  5 10:32:00 srv-app-01 sudo[3300]: j.mendez : 3 incorrect password attempts ; TTY=pts/1 ; PWD=/home/j.mendez ; USER=root ; COMMAND=/bin/bash
+Dec  5 10:32:09 srv-app-01 sudo[3301]: j.mendez : 3 incorrect password attempts ; TTY=pts/1 ; PWD=/home/j.mendez ; USER=root ; COMMAND=/bin/bash
+Dec  5 10:32:18 srv-app-01 sudo[3302]: j.mendez : 3 incorrect password attempts ; TTY=pts/1 ; PWD=/home/j.mendez ; USER=root ; COMMAND=/bin/bash
+Dec  5 10:32:27 srv-app-01 sudo[3303]: j.mendez : 3 incorrect password attempts ; TTY=pts/1 ; PWD=/home/j.mendez ; USER=root ; COMMAND=/bin/bash
+Dec  5 10:34:02 srv-app-01 sudo[3320]: j.mendez : TTY=pts/1 ; PWD=/home/j.mendez ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow
+Dec  5 10:34:31 srv-app-01 sudo[3321]: j.mendez : TTY=pts/1 ; PWD=/home/j.mendez ; USER=root ; COMMAND=/usr/bin/cp /root/.ssh/id_ed25519 /tmp/.cache
+Dec  5 10:42:11 srv-app-01 useradd[3400]: new user: name=deploysvc, UID=1337, GID=1337, home=/home/deploysvc, shell=/bin/bash
+Dec  5 10:42:40 srv-app-01 usermod[3401]: add 'deploysvc' to group 'sudo'
+Dec  5 10:43:05 srv-app-01 crontab[3410]: (j.mendez) REPLACE (j.mendez)
+Dec  5 10:45:09 srv-app-01 systemd[1]: Stopped Security Auditing Service auditd.service
+Dec  5 10:45:40 srv-app-01 systemd[1]: Stopped System Logging Service rsyslog.service
+Dec  5 11:00:01 srv-app-01 systemd[1]: Started Security Auditing Service auditd.service

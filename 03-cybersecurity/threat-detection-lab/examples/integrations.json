@@ -1,0 +1,64 @@
+{
+  "elastic": {
+    "enabled": true,
+    "url": "https://elastic.lab.example:9200",
+    "index": "ocsf-findings-%Y.%m.%d",
+    "auth": {
+      "type": "api_key",
+      "value": "${env:ELASTIC_API_KEY}"
+    },
+    "verify_tls": true,
+    "min_severity": "informational"
+  },
+  "splunk_hec": {
+    "enabled": false,
+    "url": "https://splunk.lab.example:8088",
+    "token": "${env:SPLUNK_HEC_TOKEN}",
+    "index": "security",
+    "sourcetype": "ocsf:detection_finding",
+    "host": "detection-lab",
+    "min_severity": "low"
+  },
+  "sentinel": {
+    "enabled": false,
+    "tenant_id": "${env:AZURE_TENANT_ID}",
+    "client_id": "${env:AZURE_CLIENT_ID}",
+    "client_secret": "${env:AZURE_CLIENT_SECRET}",
+    "dce_url": "https://lab-dce.eastus-1.ingest.monitor.azure.com",
+    "dcr_immutable_id": "dcr-00000000000000000000000000000000",
+    "stream_name": "Custom-DetectionFindings_CL",
+    "min_severity": "medium"
+  },
+  "slack": {
+    "enabled": true,
+    "webhook_url": "${env:SLACK_WEBHOOK_URL}",
+    "min_severity": "high"
+  },
+  "teams": {
+    "enabled": false,
+    "webhook_url": "${env:TEAMS_WEBHOOK_URL}",
+    "min_severity": "critical"
+  },
+  "jira": {
+    "enabled": true,
+    "url": "https://lab.atlassian.net",
+    "project_key": "SOC",
+    "issue_type": "Task",
+    "email": "${env:JIRA_EMAIL}",
+    "api_token": "${env:JIRA_API_TOKEN}",
+    "labels": [
+      "detection-lab",
+      "automated"
+    ],
+    "min_severity": "critical"
+  },
+  "servicenow": {
+    "enabled": false,
+    "instance": "lab",
+    "table": "sn_si_incident",
+    "user": "${env:SNOW_USER}",
+    "password": "${env:SNOW_PASSWORD}",
+    "assignment_group": "Security Operations",
+    "min_severity": "critical"
+  }
+}
