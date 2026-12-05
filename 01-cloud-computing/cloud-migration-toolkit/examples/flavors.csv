@@ -1,0 +1,4 @@
+name,vcpus,ram_mib
+small,2,4096
+medium,4,8192
+large,8,16384

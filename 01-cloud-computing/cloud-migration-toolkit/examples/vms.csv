@@ -1,0 +1,4 @@
+vm_id,vcpus,ram_mib,storage_gib,source_network,ip
+lab-web-01,2,3072,40,lab-web,192.0.2.10
+lab-db-01,4,7168,100,lab-db,198.51.100.20
+lab-app-01,2,4096,60,lab-web,192.0.2.11
