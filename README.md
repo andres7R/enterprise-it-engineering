@@ -10,7 +10,7 @@ Independent professional portfolio by **Andrés Ramírez**, Cloud & Cybersecurit
 
 | Domain | Projects | Status |
 |---|---:|---|
-| [Cloud Computing](01-cloud-computing/README.md) | 4 | Planned |
+| [Cloud Computing](01-cloud-computing/README.md) | 4 | 1 MVP, 3 planned |
 | [Virtualization & Storage](02-virtualization/README.md) | 4 | Planned |
 | [Cybersecurity](03-cybersecurity/README.md) | 6 | Planned |
 | [Systems Administration](04-systems-administration/README.md) | 4 | Planned |
@@ -23,7 +23,7 @@ Independent professional portfolio by **Andrés Ramírez**, Cloud & Cybersecurit
 
 ## Current status
 
-v0.1.0 — Foundation documentation; all 40 projects are planned, not implemented. The first project is [Cloud Migration Toolkit](docs/cloud-migration-toolkit.md).
+v0.2.0 — One offline MVP implemented; 39 projects planned. Explore [Cloud Migration Toolkit](01-cloud-computing/cloud-migration-toolkit/README.md).
 
 ## Principles
 

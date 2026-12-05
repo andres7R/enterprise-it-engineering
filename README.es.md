@@ -8,7 +8,7 @@ Portafolio profesional independiente de **Andrés Ramírez**, Cloud & Cybersecur
 
 ## Estado
 
-Versión 0.1.0: fundación documental. Los 40 proyectos están planificados, no implementados. Consulta las diez categorías en el [catálogo principal](README.md). El primer proyecto será [Cloud Migration Toolkit](docs/cloud-migration-toolkit.md).
+Versión 0.2.0: un MVP offline implementado y 39 proyectos planificados. Consulta las diez categorías en el [catálogo principal](README.md). El primer MVP es [Cloud Migration Toolkit](01-cloud-computing/cloud-migration-toolkit/README.es.md).
 
 ## Privacidad
 

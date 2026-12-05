@@ -1,10 +1,10 @@
 # Roadmap
 
-40 proposed projects across ten domains. All are planned.
+40 proposed projects across ten domains. One MVP implemented; 39 planned.
 
 ## Cloud Computing
 
-- [ ] Cloud Migration Toolkit
+- [x] [Cloud Migration Toolkit MVP](../01-cloud-computing/cloud-migration-toolkit/README.md)
 - [ ] OpenStack Deployment Automation
 - [ ] Azure Security Assessment
 - [ ] Multi-Cloud Cost Analyzer
