@@ -1,0 +1,58 @@
+{
+  "hosts": [
+    {
+      "id": "demo-a",
+      "vcpu": 16,
+      "ram_mib": 65536,
+      "storage_gib": 500
+    },
+    {
+      "id": "demo-b",
+      "vcpu": 16,
+      "ram_mib": 65536,
+      "storage_gib": 500
+    },
+    {
+      "id": "demo-c",
+      "vcpu": 16,
+      "ram_mib": 65536,
+      "storage_gib": 500
+    },
+    {
+      "id": "demo-d",
+      "vcpu": 16,
+      "ram_mib": 65536,
+      "storage_gib": 500
+    }
+  ],
+  "vms": [
+    {
+      "id": "demo-web",
+      "host": "demo-a",
+      "vcpu": 4,
+      "ram_mib": 8192,
+      "storage_gib": 50
+    },
+    {
+      "id": "demo-db",
+      "host": "demo-b",
+      "vcpu": 8,
+      "ram_mib": 16384,
+      "storage_gib": 100
+    },
+    {
+      "id": "demo-app",
+      "host": "demo-c",
+      "vcpu": 4,
+      "ram_mib": 8192,
+      "storage_gib": 80
+    },
+    {
+      "id": "demo-batch",
+      "host": "demo-d",
+      "vcpu": 4,
+      "ram_mib": 8192,
+      "storage_gib": 60
+    }
+  ]
+}
