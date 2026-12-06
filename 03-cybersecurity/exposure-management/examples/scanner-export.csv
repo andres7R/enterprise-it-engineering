@@ -1,0 +1,17 @@
+host,ip,cve,title,component,installed_version,fixed_version,cvss_vector,port,first_detected,last_detected,scanner,evidence
+srv-web-01,10.20.1.11,CVE-2026-90001,Edge proxy authentication bypass used in active campaigns,nginx-extras 1.24.0,1.24.0,1.24.1,CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N,443,2026-11-20,2026-12-04,nessus-lab,plugin:90001
+srv-web-02,10.20.1.12,CVE-2026-90001,Edge proxy authentication bypass used in active campaigns,nginx-extras 1.24.0,1.24.0,1.24.1,CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N,443,2026-11-20,2026-12-04,nessus-lab,plugin:90001
+srv-lab-07,10.20.9.70,CVE-2026-90002,Unauthenticated remote code execution in training image,legacy-cms 2.1,2.1,2.4,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,8080,2026-10-02,2026-12-04,nessus-lab,plugin:90002
+srv-db-01,10.20.3.31,CVE-2026-90003,Database engine privilege escalation,postgresql-16 16.2,16.2,16.4,CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,5432,2026-11-01,2026-12-04,nessus-lab,plugin:90003
+dc-01,10.20.0.10,CVE-2026-90004,Directory service remote code execution,windows-server 2022,2022,KB5099001,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H,445,2026-09-15,2026-12-04,defender-lab,plugin:90004
+fw-edge-01,10.20.0.1,CVE-2026-90005,Perimeter appliance command injection,edgeos 7.2.1,7.2.1,7.2.4,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H,443,2026-11-28,2026-12-04,vendor-advisory,plugin:90005
+srv-app-01,10.20.2.21,CVE-2026-90006,Application server deserialization flaw,app-runtime 5.3,5.3,5.6,,8443,2026-11-10,2026-12-04,nessus-lab,plugin:90006
+srv-app-01,10.20.2.21,CVE-2026-90007,Management interface remote code execution,mgmt-agent 3.0,3.0,3.1,CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N,9443,2026-11-25,2026-12-04,vendor-advisory,plugin:90007
+srv-file-02,10.20.4.42,CVE-2026-90008,Local denial of service in archive handler,libarchive 3.6.2,3.6.2,3.7.4,CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:N/I:N/A:L,,2026-08-11,2026-12-04,nessus-lab,plugin:90008
+srv-web-01,10.20.1.11,CVE-2026-90009,Server status page information disclosure,apache2 2.4.57,2.4.57,2.4.62,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N,443,2026-11-18,2026-12-04,nessus-lab,plugin:90009
+srv-web-02,10.20.1.12,CVE-2026-90010,Reflected cross-site scripting in legacy report view,reporting-ui 1.9,1.9,2.0,CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N,443,2026-07-30,2026-12-04,zap-lab,plugin:90010
+srv-file-02,10.20.4.42,CVE-2026-90011,SMB signing downgrade,samba 4.19.2,4.19.2,4.19.6,CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N,445,2026-09-01,2026-12-04,nessus-lab,plugin:90011
+srv-shadow-99,10.20.9.99,CVE-2026-90012,Unpatched legacy web framework,struts-legacy 2.3,2.3,none,CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H,8080,2026-10-20,2026-12-04,nessus-lab,plugin:90012
+srv-lab-07,10.20.9.70,CVE-2026-90013,Service crash on malformed packet,dns-resolver 9.18,9.18,9.20,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H,53,2026-11-05,2026-12-04,nessus-lab,plugin:90013
+srv-db-01,10.20.3.31,CVE-2026-90014,Backup agent path traversal,backup-agent 12.1,12.1,12.3,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N,10080,2026-11-22,2026-12-04,nessus-lab,plugin:90014
+srv-app-01,10.20.2.21,CVE-2026-90015,Container runtime escape,containerd 1.7.11,1.7.11,1.7.18,CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H,,2026-11-26,2026-12-04,nessus-lab,plugin:90015

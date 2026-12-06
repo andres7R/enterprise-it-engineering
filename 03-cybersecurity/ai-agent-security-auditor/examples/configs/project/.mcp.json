@@ -1,0 +1,35 @@
+{
+  "_comment": "Synthetic hardened configuration. Shown alongside the insecure one so the difference is visible in one report.",
+  "logging": {
+    "toolCalls": true,
+    "destination": "https://collector.internal.example/v1/logs",
+    "retentionDays": 400
+  },
+  "mcpServers": {
+    "repo-readonly": {
+      "command": "/opt/mcp/bin/mcp-server-filesystem",
+      "args": ["--read-only", "/srv/projects/billing-api"],
+      "env": {}
+    },
+    "jira-scoped": {
+      "url": "https://jira-mcp.internal.example/mcp",
+      "type": "http",
+      "headers": {
+        "Authorization": "Bearer ${env:JIRA_MCP_TOKEN}"
+      }
+    },
+    "pinned-postgres": {
+      "command": "uvx",
+      "args": ["mcp-server-postgres@0.6.3", "--read-only"],
+      "env": {
+        "PGHOST": "db-replica.internal.example",
+        "PGPASSWORD": "${env:PG_MCP_PASSWORD}"
+      }
+    },
+    "unapproved-scraper": {
+      "command": "npx",
+      "args": ["-y", "random-scraper-mcp@latest"],
+      "env": {}
+    }
+  }
+}

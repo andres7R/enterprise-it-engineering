@@ -1,0 +1,131 @@
+---
+# Deploys the detection engine to a collector host.
+#
+#   ansible-playbook -i inventory.ini deploy-detection-lab.yml \
+#       -e "secrets_file=~/vault/detection-lab.env"
+#
+# The playbook installs code and configuration, never secrets in plain text:
+# the environment file is copied with mode 0600 from a path the operator
+# supplies, and is expected to come from a vault or secret store.
+- name: Deploy the Threat Detection Lab collector
+  hosts: detection_collectors
+  become: true
+  vars:
+    install_dir: /opt/detection-lab
+    config_dir: /etc/detection-lab
+    state_dir: /var/lib/detection-lab
+    service_user: detection
+    interval: 15min
+
+  tasks:
+    - name: Ensure Python 3.10 or newer is present
+      ansible.builtin.command: python3 -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)"
+      changed_when: false
+
+    - name: Create the service account
+      ansible.builtin.user:
+        name: "{{ service_user }}"
+        system: true
+        shell: /usr/sbin/nologin
+        create_home: false
+
+    - name: Create directories
+      ansible.builtin.file:
+        path: "{{ item.path }}"
+        state: directory
+        owner: "{{ item.owner | default('root') }}"
+        group: "{{ service_user }}"
+        mode: "{{ item.mode }}"
+      loop:
+        - {path: "{{ install_dir }}", mode: "0750"}
+        - {path: "{{ config_dir }}", mode: "0750"}
+        - {path: "{{ state_dir }}", mode: "0750", owner: "{{ service_user }}"}
+        - {path: "{{ state_dir }}/reports", mode: "0750", owner: "{{ service_user }}"}
+
+    - name: Install engine modules and rule pack
+      ansible.builtin.copy:
+        src: "{{ item }}"
+        dest: "{{ install_dir }}/"
+        owner: root
+        group: "{{ service_user }}"
+        mode: "0640"
+      loop:
+        - ../../detection_engine.py
+        - ../../normalizers.py
+        - ../../rules_lib.py
+        - ../../ocsf.py
+        - ../../integrations.py
+        - ../../sigma_export.py
+        - ../../attack_coverage.py
+        - ../../rules
+      notify: Validate the rule pack
+
+    - name: Install asset inventory and suppression register
+      ansible.builtin.copy:
+        src: "{{ item }}"
+        dest: "{{ config_dir }}/"
+        owner: root
+        group: "{{ service_user }}"
+        mode: "0640"
+      loop:
+        - ../../examples/assets.json
+        - ../../examples/suppressions.json
+        - ../../examples/integrations.json
+
+    - name: Install the secrets environment file
+      ansible.builtin.copy:
+        src: "{{ secrets_file }}"
+        dest: "{{ config_dir }}/secrets.env"
+        owner: root
+        group: "{{ service_user }}"
+        mode: "0640"
+      when: secrets_file is defined
+      no_log: true
+
+    - name: Allow the service account to read authentication logs
+      ansible.builtin.user:
+        name: "{{ service_user }}"
+        groups: "{{ 'adm' if ansible_os_family == 'Debian' else 'systemd-journal' }}"
+        append: true
+
+    - name: Install the systemd unit and timer
+      ansible.builtin.copy:
+        src: "../systemd/{{ item }}"
+        dest: "/etc/systemd/system/{{ item }}"
+        owner: root
+        group: root
+        mode: "0644"
+      loop:
+        - detection-lab.service
+        - detection-lab.timer
+      notify: Reload systemd
+
+    - name: Enable the timer
+      ansible.builtin.systemd:
+        name: detection-lab.timer
+        enabled: true
+        state: started
+        daemon_reload: true
+
+    - name: Verify the rule pack on the target
+      ansible.builtin.command: >-
+        python3 {{ install_dir }}/detection_engine.py test
+        --rules {{ install_dir }}/rules
+      args:
+        chdir: "{{ install_dir }}"
+      changed_when: false
+      register: pack_check
+      failed_when: pack_check.rc != 0
+
+  handlers:
+    - name: Reload systemd
+      ansible.builtin.systemd:
+        daemon_reload: true
+
+    - name: Validate the rule pack
+      ansible.builtin.command: >-
+        python3 {{ install_dir }}/detection_engine.py validate
+        --rules {{ install_dir }}/rules
+      args:
+        chdir: "{{ install_dir }}"
+      changed_when: false

@@ -1,0 +1,19 @@
+{
+  "elastic": {
+    "enabled": true,
+    "url": "https://elastic.lab.example:9200",
+    "index": "crypto-inventory-%Y.%m",
+    "auth": {"type": "api_key", "value": "${env:ELASTIC_API_KEY}"}
+  },
+  "slack": {"enabled": true, "webhook_url": "${env:SLACK_WEBHOOK_URL}"},
+  "jira": {
+    "enabled": true,
+    "url": "https://lab.atlassian.net",
+    "project_key": "PQC",
+    "issue_type": "Task",
+    "email": "${env:JIRA_EMAIL}",
+    "api_token": "${env:JIRA_API_TOKEN}",
+    "labels": ["post-quantum", "crypto-agility"]
+  },
+  "webhook": {"enabled": false, "url": "${env:PQC_WEBHOOK_URL}"}
+}

@@ -1,0 +1,13 @@
+# Synthetic sshd_config for the laboratory. Classical algorithms only, which
+# is the state most estates are in at the end of 2026.
+Port 22
+Protocol 2
+PermitRootLogin no
+PasswordAuthentication no
+KexAlgorithms curve25519-sha256,diffie-hellman-group14-sha256,diffie-hellman-group-exchange-sha256
+HostKeyAlgorithms rsa-sha2-512,rsa-sha2-256,ssh-ed25519,ecdsa-sha2-nistp256
+PubkeyAcceptedAlgorithms rsa-sha2-512,rsa-sha2-256,ssh-ed25519
+Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes256-ctr
+MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com
+LoginGraceTime 30
+MaxAuthTries 3

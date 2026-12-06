@@ -1,0 +1,29 @@
+name: CodeQL
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  schedule:
+    - cron: '41 4 * * 3'
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze Python
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: python
+          # security-and-quality adds maintainability rules on top of the
+          # security pack; on a portfolio the quality findings are the point.
+          queries: security-and-quality
+      - uses: github/codeql-action/analyze@v3
+        with:
+          category: /language:python
