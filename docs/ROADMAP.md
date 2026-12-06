@@ -1,6 +1,6 @@
 # Roadmap
 
-42 proposed projects across ten domains. Five implemented; 37 planned.
+42 proposed projects across ten domains. Six implemented; 36 planned.
 
 The catalogue below and the domain READMEs are cross-checked by
 `scripts/validate_foundation.py` on every push, so the two cannot drift apart.
@@ -14,7 +14,7 @@ The catalogue below and the domain READMEs are cross-checked by
 
 ## Virtualization & Storage
 
-- [ ] Virtualization Capacity Planner
+- [x] [Virtualization Capacity Planner](../02-virtualization/capacity-planner/README.md)
 - [ ] VMware Infrastructure Auditor
 - [ ] Storage Health Monitor
 - [ ] Backup & DR Validator

@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.5.0 — Capacity and licensing planner
+
+- Recovered the capacity planner, whose pull request was orphaned when the
+  history was rewritten, and extended it from a capacity tool into a licensing
+  one:
+  - per-core licensing model with the per-socket minimum, any order minimum
+    and the price as policy inputs read from a file rather than asserted;
+    reports the cores billed only because a socket is charged at its minimum
+  - achieved vCPU-per-core ratio against a target, and the cores that could be
+    released before the target is reached
+  - N+2 evaluation alongside N+1, both assessed from the placement the
+    removals produce rather than from the original inventory
+  - greedy multi-host consolidation planning under two explicit objectives,
+    most licensed cores released or least licence-efficient host first, which
+    are different decisions and are not merged
+  - binding-constraint analysis naming the dimension that stops consolidation,
+    because memory, cores and disk are three different purchase orders
+  - Markdown report, per-host CSV and JSON artefacts
+- The placement simulator was extracted from a closure so the planner reuses
+  it instead of duplicating the logic; the original behaviour and its ten tests
+  are unchanged.
+- Optional CPU topology in the inventory, validated against the physical core
+  count, since licensing bills on topology while capacity computes on cores.
+- 51 further tests, a licensing design note, and a workflow that asserts the
+  plan preserves redundancy at every step and that stricter redundancy never
+  saves more.
+
+## 0.5.0 — Virtualization Capacity Planner
+
+- Offline capacity, growth, N+1 failure and consolidation simulation with synthetic fixtures and tests.
+- No live hypervisor integration.
+
 ## 0.4.0 — Security section
 
 - Four implemented cybersecurity projects, standard library only, with 309

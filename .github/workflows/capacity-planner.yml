@@ -1,0 +1,68 @@
+name: Virtualization Capacity Planner
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests on Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.12']
+    defaults:
+      run:
+        working-directory: 02-virtualization/capacity-planner
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      # No dependency installation: standard library only.
+      - run: python -m unittest discover -s tests -v
+
+  plan:
+    name: Capacity, licensing and consolidation end to end
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 02-virtualization/capacity-planner
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Capacity only, on the original demo cluster
+        run: python capacity.py examples/cluster.json
+      - name: Licensing and consolidation, both objectives
+        run: |
+          for objective in cores efficiency; do
+            python capacity.py examples/cluster-telco.json \
+              --cpu-ratio 6 --licensing examples/licensing.json \
+              --plan --objective "$objective" \
+              --output "reports-ci-$objective"
+          done
+      - name: The same cluster planned for N+2
+        run: |
+          python capacity.py examples/cluster-telco.json \
+            --cpu-ratio 6 --licensing examples/licensing.json \
+            --plan --redundancy 2 --output reports-ci-n2
+      - name: Confirm the plan preserves redundancy at every step
+        run: |
+          python -c "import json,sys; \
+            plan=json.load(open('reports-ci-cores/consolidation-plan.json')); \
+            steps=plan['steps']; \
+            sys.exit(0 if steps and all(s['redundancy_verified']=='N+1' for s in steps) \
+              and all(s['ratio_after']['within_target'] is not False for s in steps) else 1)"
+      - name: Confirm stricter redundancy never saves more
+        run: |
+          python -c "import json,sys; \
+            lax=json.load(open('reports-ci-cores/consolidation-plan.json')); \
+            strict=json.load(open('reports-ci-n2/consolidation-plan.json')); \
+            sys.exit(0 if strict['cores_released'] <= lax['cores_released'] else 1)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capacity-planner-reports
+          path: 02-virtualization/capacity-planner/reports-ci-*
+          retention-days: 14

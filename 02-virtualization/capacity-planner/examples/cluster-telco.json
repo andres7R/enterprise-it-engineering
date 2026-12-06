@@ -1,0 +1,751 @@
+{
+  "_comment": "Synthetic mixed-generation cluster. Invented hosts and workloads; no production inventory, hostnames or utilization data. Host vcpu is physical cores and must equal sockets x cores_per_socket. Placement balances each host by remaining fraction of its own capacity, at the densest workload that keeps N+1 intact (scale 1.0).",
+  "hosts": [
+    {
+      "id": "esx-n01",
+      "sockets": 2,
+      "cores_per_socket": 32,
+      "vcpu": 64,
+      "ram_mib": 1572864,
+      "storage_gib": 8000
+    },
+    {
+      "id": "esx-n02",
+      "sockets": 2,
+      "cores_per_socket": 32,
+      "vcpu": 64,
+      "ram_mib": 1572864,
+      "storage_gib": 8000
+    },
+    {
+      "id": "esx-n03",
+      "sockets": 2,
+      "cores_per_socket": 32,
+      "vcpu": 64,
+      "ram_mib": 1572864,
+      "storage_gib": 8000
+    },
+    {
+      "id": "esx-n04",
+      "sockets": 2,
+      "cores_per_socket": 32,
+      "vcpu": 64,
+      "ram_mib": 1572864,
+      "storage_gib": 8000
+    },
+    {
+      "id": "esx-m01",
+      "sockets": 2,
+      "cores_per_socket": 24,
+      "vcpu": 48,
+      "ram_mib": 786432,
+      "storage_gib": 5000
+    },
+    {
+      "id": "esx-m02",
+      "sockets": 2,
+      "cores_per_socket": 24,
+      "vcpu": 48,
+      "ram_mib": 786432,
+      "storage_gib": 5000
+    },
+    {
+      "id": "esx-m03",
+      "sockets": 2,
+      "cores_per_socket": 24,
+      "vcpu": 48,
+      "ram_mib": 786432,
+      "storage_gib": 5000
+    },
+    {
+      "id": "esx-l01",
+      "sockets": 2,
+      "cores_per_socket": 10,
+      "vcpu": 20,
+      "ram_mib": 262144,
+      "storage_gib": 2500
+    },
+    {
+      "id": "esx-l02",
+      "sockets": 2,
+      "cores_per_socket": 10,
+      "vcpu": 20,
+      "ram_mib": 262144,
+      "storage_gib": 2500
+    }
+  ],
+  "vms": [
+    {
+      "id": "app-001",
+      "vcpu": 12,
+      "ram_mib": 49152,
+      "storage_gib": 320,
+      "host": "esx-n04"
+    },
+    {
+      "id": "app-002",
+      "vcpu": 12,
+      "ram_mib": 49152,
+      "storage_gib": 320,
+      "host": "esx-n03"
+    },
+    {
+      "id": "app-003",
+      "vcpu": 12,
+      "ram_mib": 49152,
+      "storage_gib": 320,
+      "host": "esx-n02"
+    },
+    {
+      "id": "app-004",
+      "vcpu": 12,
+      "ram_mib": 49152,
+      "storage_gib": 320,
+      "host": "esx-n01"
+    },
+    {
+      "id": "app-005",
+      "vcpu": 12,
+      "ram_mib": 49152,
+      "storage_gib": 320,
+      "host": "esx-n04"
+    },
+    {
+      "id": "app-006",
+      "vcpu": 12,
+      "ram_mib": 49152,
+      "storage_gib": 320,
+      "host": "esx-n03"
+    },
+    {
+      "id": "app-007",
+      "vcpu": 12,
+      "ram_mib": 49152,
+      "storage_gib": 320,
+      "host": "esx-n02"
+    },
+    {
+      "id": "app-008",
+      "vcpu": 12,
+      "ram_mib": 49152,
+      "storage_gib": 320,
+      "host": "esx-n01"
+    },
+    {
+      "id": "app-009",
+      "vcpu": 12,
+      "ram_mib": 49152,
+      "storage_gib": 320,
+      "host": "esx-n04"
+    },
+    {
+      "id": "app-010",
+      "vcpu": 12,
+      "ram_mib": 49152,
+      "storage_gib": 320,
+      "host": "esx-n03"
+    },
+    {
+      "id": "app-011",
+      "vcpu": 12,
+      "ram_mib": 49152,
+      "storage_gib": 320,
+      "host": "esx-n02"
+    },
+    {
+      "id": "app-012",
+      "vcpu": 12,
+      "ram_mib": 49152,
+      "storage_gib": 320,
+      "host": "esx-n01"
+    },
+    {
+      "id": "app-013",
+      "vcpu": 12,
+      "ram_mib": 49152,
+      "storage_gib": 320,
+      "host": "esx-m02"
+    },
+    {
+      "id": "app-014",
+      "vcpu": 12,
+      "ram_mib": 49152,
+      "storage_gib": 320,
+      "host": "esx-m01"
+    },
+    {
+      "id": "app-015",
+      "vcpu": 12,
+      "ram_mib": 49152,
+      "storage_gib": 320,
+      "host": "esx-n04"
+    },
+    {
+      "id": "app-016",
+      "vcpu": 12,
+      "ram_mib": 49152,
+      "storage_gib": 320,
+      "host": "esx-n03"
+    },
+    {
+      "id": "app-017",
+      "vcpu": 12,
+      "ram_mib": 49152,
+      "storage_gib": 320,
+      "host": "esx-n02"
+    },
+    {
+      "id": "app-018",
+      "vcpu": 12,
+      "ram_mib": 49152,
+      "storage_gib": 320,
+      "host": "esx-n01"
+    },
+    {
+      "id": "app-019",
+      "vcpu": 12,
+      "ram_mib": 49152,
+      "storage_gib": 320,
+      "host": "esx-m03"
+    },
+    {
+      "id": "app-020",
+      "vcpu": 12,
+      "ram_mib": 49152,
+      "storage_gib": 320,
+      "host": "esx-n04"
+    },
+    {
+      "id": "bkp-001",
+      "vcpu": 8,
+      "ram_mib": 49152,
+      "storage_gib": 2000,
+      "host": "esx-m02"
+    },
+    {
+      "id": "bkp-002",
+      "vcpu": 8,
+      "ram_mib": 49152,
+      "storage_gib": 2000,
+      "host": "esx-m01"
+    },
+    {
+      "id": "ci-001",
+      "vcpu": 8,
+      "ram_mib": 32768,
+      "storage_gib": 300,
+      "host": "esx-m01"
+    },
+    {
+      "id": "ci-002",
+      "vcpu": 8,
+      "ram_mib": 32768,
+      "storage_gib": 300,
+      "host": "esx-n03"
+    },
+    {
+      "id": "ci-003",
+      "vcpu": 8,
+      "ram_mib": 32768,
+      "storage_gib": 300,
+      "host": "esx-n02"
+    },
+    {
+      "id": "ci-004",
+      "vcpu": 8,
+      "ram_mib": 32768,
+      "storage_gib": 300,
+      "host": "esx-n01"
+    },
+    {
+      "id": "ci-005",
+      "vcpu": 8,
+      "ram_mib": 32768,
+      "storage_gib": 300,
+      "host": "esx-n04"
+    },
+    {
+      "id": "ci-006",
+      "vcpu": 8,
+      "ram_mib": 32768,
+      "storage_gib": 300,
+      "host": "esx-n03"
+    },
+    {
+      "id": "db-001",
+      "vcpu": 24,
+      "ram_mib": 196608,
+      "storage_gib": 1200,
+      "host": "esx-n04"
+    },
+    {
+      "id": "db-002",
+      "vcpu": 24,
+      "ram_mib": 196608,
+      "storage_gib": 1200,
+      "host": "esx-n03"
+    },
+    {
+      "id": "db-003",
+      "vcpu": 24,
+      "ram_mib": 196608,
+      "storage_gib": 1200,
+      "host": "esx-n02"
+    },
+    {
+      "id": "db-004",
+      "vcpu": 24,
+      "ram_mib": 196608,
+      "storage_gib": 1200,
+      "host": "esx-n01"
+    },
+    {
+      "id": "dev-001",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-m02"
+    },
+    {
+      "id": "dev-002",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-n03"
+    },
+    {
+      "id": "dev-003",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-n04"
+    },
+    {
+      "id": "dev-004",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-n03"
+    },
+    {
+      "id": "dev-005",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-n02"
+    },
+    {
+      "id": "dev-006",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-n01"
+    },
+    {
+      "id": "dev-007",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-m02"
+    },
+    {
+      "id": "dev-008",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-n04"
+    },
+    {
+      "id": "dev-009",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-m03"
+    },
+    {
+      "id": "dev-010",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-n03"
+    },
+    {
+      "id": "dev-011",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-l02"
+    },
+    {
+      "id": "dev-012",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-l01"
+    },
+    {
+      "id": "dev-013",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-n02"
+    },
+    {
+      "id": "dev-014",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-n01"
+    },
+    {
+      "id": "dev-015",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-n04"
+    },
+    {
+      "id": "dev-016",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-n03"
+    },
+    {
+      "id": "dev-017",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-n02"
+    },
+    {
+      "id": "dev-018",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-n01"
+    },
+    {
+      "id": "dev-019",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-m01"
+    },
+    {
+      "id": "dev-020",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-m02"
+    },
+    {
+      "id": "dev-021",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-n04"
+    },
+    {
+      "id": "dev-022",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-m03"
+    },
+    {
+      "id": "dev-023",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-n03"
+    },
+    {
+      "id": "dev-024",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-n02"
+    },
+    {
+      "id": "dev-025",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-n01"
+    },
+    {
+      "id": "dev-026",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-n04"
+    },
+    {
+      "id": "dev-027",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-n03"
+    },
+    {
+      "id": "dev-028",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-n02"
+    },
+    {
+      "id": "dev-029",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-n01"
+    },
+    {
+      "id": "dev-030",
+      "vcpu": 4,
+      "ram_mib": 12288,
+      "storage_gib": 100,
+      "host": "esx-m01"
+    },
+    {
+      "id": "mon-001",
+      "vcpu": 6,
+      "ram_mib": 32768,
+      "storage_gib": 400,
+      "host": "esx-n03"
+    },
+    {
+      "id": "mon-002",
+      "vcpu": 6,
+      "ram_mib": 32768,
+      "storage_gib": 400,
+      "host": "esx-n02"
+    },
+    {
+      "id": "mon-003",
+      "vcpu": 6,
+      "ram_mib": 32768,
+      "storage_gib": 400,
+      "host": "esx-n01"
+    },
+    {
+      "id": "mon-004",
+      "vcpu": 6,
+      "ram_mib": 32768,
+      "storage_gib": 400,
+      "host": "esx-m02"
+    },
+    {
+      "id": "mw-001",
+      "vcpu": 16,
+      "ram_mib": 98304,
+      "storage_gib": 600,
+      "host": "esx-m03"
+    },
+    {
+      "id": "mw-002",
+      "vcpu": 16,
+      "ram_mib": 98304,
+      "storage_gib": 600,
+      "host": "esx-m02"
+    },
+    {
+      "id": "mw-003",
+      "vcpu": 16,
+      "ram_mib": 98304,
+      "storage_gib": 600,
+      "host": "esx-m01"
+    },
+    {
+      "id": "mw-004",
+      "vcpu": 16,
+      "ram_mib": 98304,
+      "storage_gib": 600,
+      "host": "esx-l02"
+    },
+    {
+      "id": "mw-005",
+      "vcpu": 16,
+      "ram_mib": 98304,
+      "storage_gib": 600,
+      "host": "esx-l01"
+    },
+    {
+      "id": "mw-006",
+      "vcpu": 16,
+      "ram_mib": 98304,
+      "storage_gib": 600,
+      "host": "esx-m03"
+    },
+    {
+      "id": "web-001",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-n02"
+    },
+    {
+      "id": "web-002",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-n01"
+    },
+    {
+      "id": "web-003",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-m01"
+    },
+    {
+      "id": "web-004",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-m02"
+    },
+    {
+      "id": "web-005",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-n04"
+    },
+    {
+      "id": "web-006",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-n02"
+    },
+    {
+      "id": "web-007",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-n01"
+    },
+    {
+      "id": "web-008",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-m03"
+    },
+    {
+      "id": "web-009",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-n03"
+    },
+    {
+      "id": "web-010",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-n04"
+    },
+    {
+      "id": "web-011",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-n02"
+    },
+    {
+      "id": "web-012",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-n01"
+    },
+    {
+      "id": "web-013",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-m01"
+    },
+    {
+      "id": "web-014",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-m02"
+    },
+    {
+      "id": "web-015",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-n03"
+    },
+    {
+      "id": "web-016",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-n04"
+    },
+    {
+      "id": "web-017",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-n02"
+    },
+    {
+      "id": "web-018",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-n01"
+    },
+    {
+      "id": "web-019",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-m03"
+    },
+    {
+      "id": "web-020",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-n03"
+    },
+    {
+      "id": "web-021",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-n04"
+    },
+    {
+      "id": "web-022",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-n02"
+    },
+    {
+      "id": "web-023",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-n01"
+    },
+    {
+      "id": "web-024",
+      "vcpu": 6,
+      "ram_mib": 24576,
+      "storage_gib": 160,
+      "host": "esx-m01"
+    }
+  ]
+}

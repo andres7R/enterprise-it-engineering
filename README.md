@@ -11,7 +11,7 @@ Independent professional portfolio by **Andrés Ramírez**, Cloud & Cybersecurit
 | Domain | Projects | Status |
 |---|---:|---|
 | [Cloud Computing](01-cloud-computing/README.md) | 4 | 1 MVP, 3 planned |
-| [Virtualization & Storage](02-virtualization/README.md) | 4 | Planned |
+| [Virtualization & Storage](02-virtualization/README.md) | 4 | 1 implemented, 3 planned |
 | [Cybersecurity](03-cybersecurity/README.md) | 8 | **4 implemented**, 4 planned |
 | [Systems Administration](04-systems-administration/README.md) | 4 | Planned |
 | [Network Engineering](05-network-engineering/README.md) | 4 | Planned |
@@ -23,7 +23,7 @@ Independent professional portfolio by **Andrés Ramírez**, Cloud & Cybersecurit
 
 ## Current status
 
-v0.4.0 — five implemented projects, 37 planned. The cybersecurity domain is
+v0.5.0 — six implemented projects, 36 planned. The cybersecurity domain is
 the deepest: four production-shaped tools, 309 unit tests, and outbound
 integrations that stay dry run until someone opts in.
 
@@ -33,6 +33,8 @@ integrations that stay dry run until someone opts in.
 | [Exposure Management](03-cybersecurity/exposure-management/README.md) | threat-informed vulnerability prioritization, remediation waves and VEX | CVSS v3.1, EPSS, CISA KEV, SSVC per BOD 26-04, CycloneDX 1.6 VEX |
 | [PQC Readiness Auditor](03-cybersecurity/pqc-readiness-auditor/README.md) | cryptographic inventory, CBOM and post-quantum migration planning | NIST IR 8547, CNSA 2.0, CycloneDX 1.6 CBOM |
 | [AI Agent Security Auditor](03-cybersecurity/ai-agent-security-auditor/README.md) | MCP configuration and tool manifest review for agentic estates | OWASP MCP Top 10, OWASP Agentic Top 10, SARIF 2.1.0 |
+| [Virtualization Capacity Planner](02-virtualization/capacity-planner/README.md) | cluster capacity, N+1 failure simulation and consolidation | — |
+| [Capacity & Licensing Planner](02-virtualization/capacity-planner/README.md) | cluster capacity, N+1/N+2 failover, per-core licensing and consolidation planning | per-core licensing policy, CycloneDX-independent |
 | [Cloud Migration Toolkit](01-cloud-computing/cloud-migration-toolkit/README.md) | offline VMware-to-OpenStack assessment and wave planning | — |
 
 ## Engineering rules these share
