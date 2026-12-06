@@ -34,6 +34,7 @@ integrations that stay dry run until someone opts in.
 | [PQC Readiness Auditor](03-cybersecurity/pqc-readiness-auditor/README.md) | cryptographic inventory, CBOM and post-quantum migration planning | NIST IR 8547, CNSA 2.0, CycloneDX 1.6 CBOM |
 | [AI Agent Security Auditor](03-cybersecurity/ai-agent-security-auditor/README.md) | MCP configuration and tool manifest review for agentic estates | OWASP MCP Top 10, OWASP Agentic Top 10, SARIF 2.1.0 |
 | [Virtualization Capacity Planner](02-virtualization/capacity-planner/README.md) | cluster capacity, N+1 failure simulation and consolidation | — |
+| [Capacity & Licensing Planner](02-virtualization/capacity-planner/README.md) | cluster capacity, N+1/N+2 failover, per-core licensing and consolidation planning | per-core licensing policy, CycloneDX-independent |
 | [Cloud Migration Toolkit](01-cloud-computing/cloud-migration-toolkit/README.md) | offline VMware-to-OpenStack assessment and wave planning | — |
 
 ## Engineering rules these share

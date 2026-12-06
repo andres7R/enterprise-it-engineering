@@ -1,0 +1,12 @@
+{
+  "_comment": "Per-core licensing policy. Every commercial figure here is a placeholder for the laboratory: verify the per-CPU minimum, any order minimum and the price against the current agreement before budgeting from any output.",
+  "product": "per-core subscription (placeholder)",
+  "min_cores_per_cpu": 16,
+  "minimum_order_cores": 0,
+  "cost_per_core_term": 300.0,
+  "term": "year",
+  "currency": "USD",
+  "target_vcpu_per_core": 6,
+  "notes": "Target ratio of 6 virtual CPUs per physical core is a planning assumption about contention for this workload mix, not a performance guarantee.",
+  "source": "laboratory placeholder, not a quotation"
+}

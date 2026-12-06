@@ -8,7 +8,7 @@ Portafolio profesional independiente de **Andrés Ramírez**, Cloud & Cybersecur
 
 ## Estado
 
-Versión 0.4.0: cinco proyectos implementados y 37 planificados. El dominio de
+Versión 0.5.0: seis proyectos implementados y 36 planificados. El dominio de
 ciberseguridad es el más profundo: cuatro herramientas con forma de producto,
 309 pruebas unitarias e integraciones salientes que permanecen simuladas hasta
 que alguien las habilita explícitamente.
@@ -19,6 +19,7 @@ que alguien las habilita explícitamente.
 | [Gestión de Exposición](03-cybersecurity/exposure-management/README.es.md) | priorización de vulnerabilidades informada por amenazas, olas de remediación y VEX | CVSS v3.1, EPSS, CISA KEV, SSVC según BOD 26-04, VEX CycloneDX 1.6 |
 | [Auditor de Preparación Post-Cuántica](03-cybersecurity/pqc-readiness-auditor/README.es.md) | inventario criptográfico, CBOM y planificación de la migración post-cuántica | NIST IR 8547, CNSA 2.0, CBOM CycloneDX 1.6 |
 | [Auditor de Seguridad de Agentes de IA](03-cybersecurity/ai-agent-security-auditor/README.es.md) | revisión de configuraciones MCP y manifiestos de herramientas en entornos agénticos | OWASP MCP Top 10, OWASP Agentic Top 10, SARIF 2.1.0 |
+| [Planificador de Capacidad y Licenciamiento](02-virtualization/capacity-planner/README.es.md) | capacidad de clúster, tolerancia N+1/N+2, licenciamiento por core y planes de consolidación | política de licenciamiento por core |
 | [Cloud Migration Toolkit](01-cloud-computing/cloud-migration-toolkit/README.es.md) | evaluación offline VMware a OpenStack y planificación de olas | — |
 
 ## Reglas de ingeniería compartidas
