@@ -1,0 +1,65 @@
+# Local hooks only: the repository has no third-party runtime dependencies and
+# the pre-commit configuration keeps that property. Every hook runs with the
+# system Python against code that lives in this repository.
+#
+#   python -m pip install pre-commit && pre-commit install
+#
+repos:
+  - repo: local
+    hooks:
+      - id: secret-scan
+        name: Secret scan (values are never printed)
+        entry: python scripts/secret_scan.py
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: portfolio-conformance
+        name: Catalogue, links and project conformance
+        entry: python scripts/validate_foundation.py
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: detection-rule-fixtures
+        name: Detection rules must pass their own fixtures
+        entry: >-
+          bash -c 'cd 03-cybersecurity/threat-detection-lab &&
+          python detection_engine.py validate &&
+          python detection_engine.py test'
+        language: system
+        pass_filenames: false
+        files: ^03-cybersecurity/threat-detection-lab/
+
+      - id: cybersecurity-tests
+        name: Cybersecurity project tests
+        entry: >-
+          bash -c 'for project in 03-cybersecurity/*/; do
+          if [ -d "$project/tests" ]; then
+          (cd "$project" && python -m unittest discover -s tests -q) || exit 1;
+          fi; done'
+        language: system
+        pass_filenames: false
+        files: ^03-cybersecurity/
+
+      - id: agent-config-audit
+        name: MCP configuration audit of this repository
+        entry: >-
+          bash -c 'cd 03-cybersecurity/ai-agent-security-auditor &&
+          python ai_agent_audit.py audit --path ../..
+          --exclude '*/ai-agent-security-auditor/examples/*'
+          --policy examples/policy.json
+          --output /tmp/mcp-precommit --base-dir ../.. --sarif-only --overwrite
+          --allow-empty --fail-on critical'
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: no-generated-reports
+        name: Reject committed report directories
+        entry: >-
+          bash -c 'if git diff --cached --name-only | grep -Eq "(^|/)(reports|reports-ci|build-ci)/";
+          then echo "Generated reports must not be committed"; exit 1; fi'
+        language: system
+        pass_filenames: false
+        always_run: true

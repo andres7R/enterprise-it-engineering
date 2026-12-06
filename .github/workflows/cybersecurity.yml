@@ -1,0 +1,134 @@
+name: Cybersecurity projects
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.project }} on Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.12']
+        project:
+          - threat-detection-lab
+          - exposure-management
+          - pqc-readiness-auditor
+          - ai-agent-security-auditor
+    defaults:
+      run:
+        working-directory: 03-cybersecurity/${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # No dependency installation step: every project is standard library
+      # only, which is a property worth proving on every run rather than
+      # asserting in a README.
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+  detection-pipeline:
+    name: Detection lab end to end
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 03-cybersecurity/threat-detection-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate the rule pack
+        run: python detection_engine.py validate
+      - name: Run every rule against its own fixtures
+        run: python detection_engine.py test
+      - name: Evaluate the synthetic intrusion
+        # Exit 2 means findings were produced, which is the expected result.
+        run: |
+          python detection_engine.py run \
+            --linux-auth examples/auth.log \
+            --web-access examples/access.log \
+            --windows-security examples/windows-security.jsonl \
+            --firewall examples/firewall.jsonl \
+            --assets examples/assets.json \
+            --suppressions examples/suppressions.json \
+            --integrations examples/integrations.json \
+            --output reports-ci --today 2026-12-05 || test $? -eq 2
+      - name: Confirm delivery stayed in dry run
+        run: |
+          python -c "import json,sys; log=json.load(open('reports-ci/delivery-log.json')); \
+            sys.exit(0 if log['mode']=='dry-run' and all(d['status']=='skipped' for d in log['deliveries']) else 1)"
+      - name: Export platform content
+        run: python detection_engine.py export --format all --output build-ci
+      - uses: actions/upload-artifact@v4
+        with:
+          name: detection-reports
+          path: |
+            03-cybersecurity/threat-detection-lab/reports-ci
+            03-cybersecurity/threat-detection-lab/build-ci
+          retention-days: 14
+
+  exposure-assessment:
+    name: Exposure assessment end to end
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 03-cybersecurity/exposure-management
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Assess against the cached feeds
+        # Exit 3 means overdue items exist in the synthetic estate.
+        run: |
+          python exposure_management.py assess \
+            --scanner examples/scanner-export.csv \
+            --sbom examples/sbom.cdx.json --sbom-asset billing-api \
+            --assets examples/assets.json \
+            --exceptions examples/exceptions.json \
+            --cache examples/feed-cache \
+            --output reports-ci --today 2026-12-05 || test $? -eq 3
+      - name: Check the VEX document parses as CycloneDX
+        run: |
+          python -c "import json,sys; d=json.load(open('reports-ci/vex.cdx.json')); \
+            sys.exit(0 if d['bomFormat']=='CycloneDX' and d['specVersion']=='1.6' and d['vulnerabilities'] else 1)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exposure-reports
+          path: 03-cybersecurity/exposure-management/reports-ci
+          retention-days: 14
+
+  pqc-audit:
+    name: Post-quantum readiness audit
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 03-cybersecurity/pqc-readiness-auditor
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit the synthetic estate
+        # Exit 3 means findings exploitable today exist in the fixtures.
+        run: |
+          python pqc_audit.py audit \
+            --certs 'examples/certs/*.pem' \
+            --ssh-config examples/ssh/sshd_config \
+            --ssh-config examples/ssh/ssh_config \
+            --source examples/source \
+            --policy examples/policy.json \
+            --output reports-ci --today 2026-12-05 || test $? -eq 3
+      - name: Check the CBOM carries cryptographic assets
+        run: |
+          python -c "import json,sys; d=json.load(open('reports-ci/cbom.cdx.json')); \
+            sys.exit(0 if any(c['type']=='cryptographic-asset' for c in d['components']) else 1)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pqc-reports
+          path: 03-cybersecurity/pqc-readiness-auditor/reports-ci
+          retention-days: 14

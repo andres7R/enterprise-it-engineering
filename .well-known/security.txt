@@ -1,0 +1,13 @@
+# Vulnerability disclosure contact for this repository.
+#
+# This file follows RFC 9116. A security.txt is normally served from
+# /.well-known/security.txt on a web origin; this repository hosts no service,
+# so the copy here documents the disclosure route for the code itself.
+
+Contact: https://github.com/andres7R
+Contact: https://www.linkedin.com/in/andresr7/
+Expires: 2027-12-31T23:59:59Z
+Preferred-Languages: es, en
+Canonical: https://github.com/andres7R/enterprise-it-engineering/blob/main/.well-known/security.txt
+Policy: https://github.com/andres7R/enterprise-it-engineering/blob/main/SECURITY.md
+Acknowledgments: https://github.com/andres7R/enterprise-it-engineering/blob/main/SECURITY.md

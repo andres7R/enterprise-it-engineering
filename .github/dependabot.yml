@@ -1,0 +1,28 @@
+version: 2
+updates:
+  # Workflows are pinned by major tag rather than commit digest, a trade-off
+  # recorded in docs/THREAT-MODEL.md. Dependabot is what makes that trade-off
+  # defensible: upgrades arrive as reviewable pull requests.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(actions)"
+    labels: ["dependencies", "security"]
+
+  # Only the optional Streamlit dashboard declares third-party packages; every
+  # other project is standard library only.
+  - package-ecosystem: pip
+    directory: /01-cloud-computing/cloud-migration-toolkit
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    labels: ["dependencies", "security"]
