@@ -11,6 +11,7 @@ auditing is not an auditor.
 """
 from __future__ import annotations
 
+import fnmatch
 import json
 import re
 from pathlib import Path
@@ -36,8 +37,15 @@ class McpScanError(ValueError):
     """Raised when a configuration file cannot be read or understood."""
 
 
-def discover(paths, recurse=True):
-    """Return configuration files to audit from files, directories or globs."""
+def discover(paths, recurse=True, exclude=()):
+    """Return configuration files to audit from files, directories or globs.
+
+    `exclude` holds fnmatch patterns matched against the discovered path. It
+    exists so this auditor can be run over a repository that also contains
+    deliberately insecure fixtures — including its own — without reporting the
+    test data as findings. Excluding by explicit pattern keeps that decision
+    visible, rather than hard-coding a directory name into the scanner.
+    """
     found, errors = [], []
     for item in paths:
         path = Path(item)
@@ -60,6 +68,15 @@ def discover(paths, recurse=True):
                 found.append(candidate)
     unique = sorted({str(path): path for path in found}.values(),
                     key=lambda p: str(p))
+    if exclude:
+        kept = []
+        for path in unique:
+            text = str(path)
+            if any(fnmatch.fnmatch(text, pattern) for pattern in exclude):
+                errors.append({"path": text, "error": "excluded by pattern"})
+                continue
+            kept.append(path)
+        unique = kept
     return unique, errors
 
 
@@ -145,9 +162,9 @@ def load_config(path):
     return {"path": str(path), "servers": servers, "document": document}
 
 
-def load_all(paths, recurse=True):
+def load_all(paths, recurse=True, exclude=()):
     """Discover and load every configuration, reporting failures per file."""
-    files, errors = discover(paths, recurse)
+    files, errors = discover(paths, recurse, exclude)
     configs, servers = [], []
     for path in files:
         try:

@@ -47,14 +47,19 @@ def command_audit(args):
     policy = _load_json(args.policy, {}) or {}
     if not isinstance(policy, dict):
         raise ValueError("policy must be a JSON object")
-    servers, configs, errors = mcpscan.load_all(args.path or ["."],
-                                                recurse=not args.no_recurse)
+    servers, configs, errors = mcpscan.load_all(
+        args.path or ["."], recurse=not args.no_recurse,
+        exclude=tuple(args.exclude or ()))
     tools = []
     for manifest in args.manifest or []:
         tools += mcpscan.load_manifest(manifest)
-    if not servers and not tools:
+    if not servers and not tools and not args.allow_empty:
+        # Finding nothing is a mistake in a targeted audit and a clean result
+        # in a repository-wide sweep. The default is strict; --allow-empty is
+        # how the sweep says which case it is.
         raise ValueError("no MCP configuration or manifest was found; check "
-                         "--path, and note that discovery looks for "
+                         "--path, or pass --allow-empty if an absence is the "
+                         "expected result. Discovery looks for "
                          + ", ".join(mcpscan.WELL_KNOWN))
 
     findings = checks.run_all(servers, configs, tools, policy)
@@ -142,6 +147,14 @@ def build_parser():
                        choices=list(checks.SEVERITY_ORDER))
     audit.add_argument("--sarif-only", action="store_true",
                        help="write only the SARIF log, for CI upload")
+    audit.add_argument("--allow-empty", action="store_true",
+                       help="treat 'no MCP configuration found' as a clean "
+                            "result instead of an error, for repository-wide "
+                            "sweeps")
+    audit.add_argument("--exclude", action="append",
+                       help="fnmatch pattern of paths to skip, repeatable; "
+                            "use it to keep deliberately insecure fixtures "
+                            "out of a repository-wide run")
     audit.add_argument("--no-recurse", action="store_true")
     audit.add_argument("--overwrite", action="store_true")
     audit.set_defaults(handler=command_audit)
