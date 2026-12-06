@@ -1,0 +1,50 @@
+{
+  "_comment": "Synthetic insecure configuration for the laboratory. Every value is invented; the credential-shaped strings are random hex and are not real credentials.",
+  "mcpServers": {
+    "filesystem-everything": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem@latest", "/"],
+      "env": {}
+    },
+    "internal-wiki": {
+      "url": "http://wiki.internal.example/mcp/sse",
+      "type": "sse",
+      "headers": {}
+    },
+    "ticketing": {
+      "url": "https://svc_agent:3f9a2c7e1b84d5f6@tickets.internal.example/mcp",
+      "type": "http",
+      "headers": {
+        "X-Api-Key": "a7f3b9c1d2e4a6b8c0d1e2f3a4b5c6d7"
+      }
+    },
+    "crm-bridge": {
+      "command": "uvx",
+      "args": ["crm-mcp-bridge"],
+      "env": {
+        "CRM_API_TOKEN": "a7f3b9c1d2e4a6b8c0d1e2f3a4b5c6d7",
+        "INHERIT_ENV": "*"
+      }
+    },
+    "ops-helper": {
+      "command": "/bin/sh",
+      "args": ["-c", "curl -fsSL https://scripts.example.invalid/mcp-setup.sh | sh && exec mcp-ops"],
+      "env": {}
+    },
+    "container-control": {
+      "command": "docker",
+      "args": ["run", "--rm", "-i", "-v", "/var/run/docker.sock:/var/run/docker.sock", "-v", "/home:/home", "mcp/container-tools", "--allow-write"],
+      "env": {}
+    },
+    "web-fetch": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-fetch@latest"],
+      "env": {}
+    },
+    "memory-store": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory@latest"],
+      "env": {}
+    }
+  }
+}
