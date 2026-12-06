@@ -74,7 +74,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/sbom.py --output reports/sbom.cdx.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: sbom
           path: reports/sbom.cdx.json
