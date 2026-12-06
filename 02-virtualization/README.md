@@ -2,9 +2,9 @@
 
 Maintainer: Andrés Ramírez.
 
-All projects below are planned.
+One implemented project; three planned.
 
-- [ ] Virtualization Capacity Planner
+- [x] [Virtualization Capacity Planner](capacity-planner/README.md)
 - [ ] VMware Infrastructure Auditor
 - [ ] Storage Health Monitor
 - [ ] Backup & DR Validator
