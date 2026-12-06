@@ -181,6 +181,28 @@ class Conformance(unittest.TestCase):
             self.assertTrue(any("tests/test_*.py" in failure
                                 for failure in failures))
 
+    def test_project_fixtures_are_not_git_ignored(self):
+        """Regression: a blanket *.pem rule silently excluded the PQC
+        auditor's certificate fixtures, so its suite passed locally and failed
+        in CI with no obvious cause."""
+        result = validate_foundation.check(ROOT)
+        self.assertEqual([failure for failure in result["failures"]
+                          if "excluded by .gitignore" in failure], [])
+
+    def test_certificate_fixtures_reach_a_clone(self):
+        tracked = validate_foundation.tracked_files(ROOT)
+        self.assertIsNotNone(tracked)
+        certs = [entry for entry in tracked
+                 if entry.startswith("03-cybersecurity/pqc-readiness-auditor/"
+                                     "examples/certs/")
+                 and entry.endswith(".pem")]
+        self.assertGreaterEqual(len(certs), 6)
+
+    def test_no_private_keys_are_tracked(self):
+        tracked = validate_foundation.tracked_files(ROOT) or set()
+        for entry in tracked:
+            self.assertFalse(entry.endswith((".key", ".pfx", ".p12")), entry)
+
     def test_checklist_parsing(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "README.md"

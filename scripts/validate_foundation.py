@@ -96,6 +96,49 @@ def tracked_files(root):
             if entry}
 
 
+def ignored_fixtures(root, projects):
+    """Fixture files that git would silently exclude.
+
+    A blanket rule such as `*.pem` is correct for a security repository and
+    will happily exclude a project's own test fixtures, leaving a suite that
+    passes locally and fails in CI with no obvious cause. This asks git which
+    untracked files it is ignoring, rather than `check-ignore`, whose exit
+    status and verbose output also report negation matches and would read a
+    rescued file as still excluded.
+    """
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), "ls-files", "--others", "--ignored",
+             "--exclude-standard", "-z"],
+            capture_output=True, check=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return []
+    ignored = {entry for entry in
+               result.stdout.decode("utf-8", "replace").split("\0") if entry}
+    if not ignored:
+        return []
+    directories = ("examples/", "fixtures/", "rules/", "tests/")
+    problems = []
+    for _, _, project in projects:
+        try:
+            prefix = f"{project.relative_to(root)}/"
+        except ValueError:
+            continue
+        for entry in ignored:
+            if not entry.startswith(prefix):
+                continue
+            tail = entry[len(prefix):]
+            if not tail.startswith(directories):
+                continue
+            if any(part in {"__pycache__", ".pytest_cache"}
+                   for part in Path(entry).parts):
+                continue
+            if Path(entry).suffix in {".pyc", ".pyo"}:
+                continue
+            problems.append(entry)
+    return sorted(set(problems))
+
+
 def domain_title(path):
     for line in (path / "README.md").read_text(encoding="utf-8").splitlines():
         if line.startswith("# "):
@@ -194,6 +237,12 @@ def check(root):
             if not resolved.exists():
                 failures.append(f"broken link in {path.relative_to(root)}: "
                                 f"{target}")
+
+    for entry in ignored_fixtures(root, implemented_projects):
+        failures.append(
+            f"fixture excluded by .gitignore: {entry}. The file is needed by "
+            f"a project's tests but would never reach a clone; add a negation "
+            f"rule with a comment explaining why it is safe to commit")
 
     tracked = tracked_files(root)
     if tracked is None:
