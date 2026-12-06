@@ -20,7 +20,7 @@ jobs:
       run:
         working-directory: 03-cybersecurity/${{ matrix.project }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
@@ -37,7 +37,7 @@ jobs:
       run:
         working-directory: 03-cybersecurity/threat-detection-lab
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -78,7 +78,7 @@ jobs:
       run:
         working-directory: 03-cybersecurity/exposure-management
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -109,7 +109,7 @@ jobs:
       run:
         working-directory: 03-cybersecurity/pqc-readiness-auditor
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
