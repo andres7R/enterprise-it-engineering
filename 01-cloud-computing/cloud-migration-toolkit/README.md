@@ -10,6 +10,9 @@ Offline VMware-to-OpenStack planning assessment. No live connections, credential
 
 Interactive local dashboard with quota controls, synthetic CSV upload, capacity visualization, filters, dependency-aware wave planning and report downloads. See the [operator guide](docs/studio.md).
 
+Requires Python 3.11+ for the dashboard only; the command line toolkit
+below runs on Python 3.10+ with no third-party dependencies.
+
 ```bash
 python -m pip install -r requirements-studio.txt
 python -m streamlit run studio.py

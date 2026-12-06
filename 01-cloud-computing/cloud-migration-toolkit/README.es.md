@@ -17,4 +17,4 @@ No realiza migraciones ni valida compatibilidad real. Consulta el [contrato y li
 
 ## Migration Studio
 
-Interfaz local con gráficos de capacidad, carga de CSV sintéticos, filtros, planificación de oleadas por dependencias y exportación. Instala las dependencias con `python -m pip install -r requirements-studio.txt` y ejecuta `python -m streamlit run studio.py`. Consulta la [guía](docs/studio.md). No exponer públicamente sin autenticación.
+Interfaz local con gráficos de capacidad, carga de CSV sintéticos, filtros, planificación de oleadas por dependencias y exportación. Instala las dependencias con `python -m pip install -r requirements-studio.txt` y ejecuta `python -m streamlit run studio.py`. El panel requiere Python 3.11 o superior; la herramienta de línea de comandos funciona en Python 3.10+ sin dependencias externas. Consulta la [guía](docs/studio.md). No exponer públicamente sin autenticación.

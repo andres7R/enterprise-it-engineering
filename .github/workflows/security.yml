@@ -17,8 +17,8 @@ jobs:
       contents: read
       security-events: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Scan the repository
@@ -26,7 +26,7 @@ jobs:
         # Values are never printed; findings carry a fingerprint only.
         run: python scripts/secret_scan.py --sarif reports/secrets.sarif
         continue-on-error: true
-      - uses: github/codeql-action/upload-sarif@v3
+      - uses: github/codeql-action/upload-sarif@v4
         if: always() && hashFiles('reports/secrets.sarif') != ''
         with:
           sarif_file: reports/secrets.sarif
@@ -42,8 +42,8 @@ jobs:
       contents: read
       security-events: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Audit this repository's own agent configuration
@@ -59,7 +59,7 @@ jobs:
             --policy examples/policy.json \
             --output ../../reports --base-dir ../.. \
             --sarif-only --allow-empty --fail-on critical
-      - uses: github/codeql-action/upload-sarif@v3
+      - uses: github/codeql-action/upload-sarif@v4
         if: always() && hashFiles('reports/findings.sarif') != ''
         with:
           sarif_file: reports/findings.sarif
@@ -69,8 +69,8 @@ jobs:
     name: Software bill of materials
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: python scripts/sbom.py --output reports/sbom.cdx.json
@@ -88,14 +88,14 @@ jobs:
       contents: read
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Dependency review requires the repository's Dependency graph setting
       # to be enabled (Settings, Code security and analysis). Until it is, the
       # action reports "not supported on this repository", which is a
       # configuration gap and not a finding: it must not block the build or
       # the absence of a setting would read as a security failure. Remove
       # continue-on-error once the setting is on.
-      - uses: actions/dependency-review-action@v4
+      - uses: actions/dependency-review-action@v5
         continue-on-error: true
         with:
           fail-on-severity: high
