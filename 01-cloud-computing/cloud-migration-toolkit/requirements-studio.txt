@@ -1,1 +1,10 @@
-streamlit==1.68.0
+# Optional dependency: only the Migration Studio dashboard needs it. The
+# command line toolkit and its tests are standard library only and run on
+# Python 3.10+.
+#
+# streamlit 1.66.0 and later declare Requires-Python >=3.11, so the pin is
+# marked rather than lowered: holding the whole project back to a 2024
+# release to keep one optional dashboard installable on 3.10 would be the
+# wrong trade. On 3.10 the install resolves to nothing and the Studio tests
+# skip themselves.
+streamlit==1.68.0; python_version >= "3.11"
