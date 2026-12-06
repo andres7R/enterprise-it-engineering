@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 — Virtualization Capacity Planner
+
+- Offline capacity, growth, N+1 failure and consolidation simulation with synthetic fixtures and tests.
+- No live hypervisor integration.
+
 ## 0.4.0 — Security section
 
 - Four implemented cybersecurity projects, standard library only, with 309
