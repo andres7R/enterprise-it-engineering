@@ -95,7 +95,7 @@ jobs:
       # configuration gap and not a finding: it must not block the build or
       # the absence of a setting would read as a security failure. Remove
       # continue-on-error once the setting is on.
-      - uses: actions/dependency-review-action@v4
+      - uses: actions/dependency-review-action@v5
         continue-on-error: true
         with:
           fail-on-severity: high
