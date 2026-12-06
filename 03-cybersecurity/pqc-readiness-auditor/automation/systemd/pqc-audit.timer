@@ -1,0 +1,12 @@
+[Unit]
+Description=Quarterly post-quantum readiness audit
+
+[Timer]
+# First day of each quarter, early, with jitter so a fleet does not all run
+# at once.
+OnCalendar=*-01,04,07,10-01 03:20:00 UTC
+RandomizedDelaySec=1800
+Persistent=true
+
+[Install]
+WantedBy=timers.target

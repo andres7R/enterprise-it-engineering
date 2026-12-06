@@ -1,0 +1,101 @@
+{
+  "billing-api": {
+    "business_service": "billing api",
+    "criticality": "high",
+    "environment": "production",
+    "exposure": "dmz",
+    "maintenance_window": "release train, biweekly",
+    "owner": "application-team",
+    "package_manager": "pip",
+    "patch_group": "app-dependencies",
+    "platform": "application"
+  },
+  "dc-01": {
+    "business_service": "directory services",
+    "criticality": "critical",
+    "environment": "production",
+    "exposure": "internal",
+    "maintenance_window": "Sun 04:00-06:00 UTC",
+    "owner": "identity-team",
+    "package_manager": "windows_update",
+    "patch_group": "identity",
+    "platform": "windows"
+  },
+  "fw-edge-01": {
+    "business_service": "perimeter",
+    "criticality": "high",
+    "environment": "production",
+    "exposure": "internet",
+    "maintenance_window": "Sun 06:00-07:00 UTC",
+    "owner": "network-team",
+    "package_manager": "vendor",
+    "patch_group": "network",
+    "platform": "appliance"
+  },
+  "srv-app-01": {
+    "business_service": "billing api",
+    "criticality": "high",
+    "environment": "production",
+    "exposure": "dmz",
+    "maintenance_window": "Sat 23:00-01:00 UTC",
+    "owner": "platform-team",
+    "package_manager": "apt",
+    "patch_group": "app",
+    "platform": "linux"
+  },
+  "srv-db-01": {
+    "business_service": "billing database",
+    "criticality": "critical",
+    "environment": "production",
+    "exposure": "internal",
+    "maintenance_window": "Sat 01:00-03:00 UTC",
+    "owner": "data-team",
+    "package_manager": "dnf",
+    "patch_group": "db",
+    "platform": "linux"
+  },
+  "srv-file-02": {
+    "business_service": "file services",
+    "criticality": "medium",
+    "environment": "production",
+    "exposure": "internal",
+    "maintenance_window": "Sat 23:00-01:00 UTC",
+    "owner": "platform-team",
+    "package_manager": "apt",
+    "patch_group": "app",
+    "platform": "linux"
+  },
+  "srv-lab-07": {
+    "business_service": "training lab",
+    "criticality": "low",
+    "environment": "laboratory",
+    "exposure": "isolated",
+    "maintenance_window": "any",
+    "owner": "training",
+    "package_manager": "apt",
+    "patch_group": "lab",
+    "platform": "linux"
+  },
+  "srv-web-01": {
+    "business_service": "public portal",
+    "criticality": "high",
+    "environment": "production",
+    "exposure": "internet",
+    "maintenance_window": "Sun 02:00-04:00 UTC",
+    "owner": "platform-team",
+    "package_manager": "apt",
+    "patch_group": "web",
+    "platform": "linux"
+  },
+  "srv-web-02": {
+    "business_service": "public portal",
+    "criticality": "high",
+    "environment": "production",
+    "exposure": "internet",
+    "maintenance_window": "Sun 02:00-04:00 UTC",
+    "owner": "platform-team",
+    "package_manager": "apt",
+    "patch_group": "web",
+    "platform": "linux"
+  }
+}

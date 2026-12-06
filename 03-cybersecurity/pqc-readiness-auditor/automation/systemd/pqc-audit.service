@@ -1,0 +1,43 @@
+# Quarterly crypto inventory. Crypto agility is a trend, not an event, so the
+# value of this unit is the series it produces, not any single run.
+[Unit]
+Description=Post-quantum readiness audit
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=pqc
+Group=pqc
+WorkingDirectory=/opt/pqc-readiness-auditor
+EnvironmentFile=-/etc/pqc-readiness-auditor/secrets.env
+ExecStart=/usr/bin/python3 /opt/pqc-readiness-auditor/pqc_audit.py audit \
+    --certs '/etc/ssl/certs/*.pem' \
+    --certs '/etc/pki/tls/certs/*.crt' \
+    --ssh-config /etc/ssh/sshd_config \
+    --ssh-config /etc/ssh/ssh_config \
+    --source /srv/applications \
+    --policy /etc/pqc-readiness-auditor/policy.json \
+    --integrations /etc/pqc-readiness-auditor/integrations.json \
+    --output /var/lib/pqc-readiness-auditor/reports/%i \
+    --send
+# Write the Prometheus metrics where the node exporter collects them.
+ExecStartPost=/bin/sh -c 'install -m 0644 \
+    /var/lib/pqc-readiness-auditor/reports/%i/metrics.prom \
+    /var/lib/node_exporter/textfile_collector/pqc.prom'
+# 2 means quantum-vulnerable assets exist, 3 means something is exploitable
+# today. Both are results, not failures.
+SuccessExitStatus=0 2 3
+TimeoutStartSec=1800
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+ReadWritePaths=/var/lib/pqc-readiness-auditor /var/lib/node_exporter/textfile_collector
+ReadOnlyPaths=/opt/pqc-readiness-auditor /etc/pqc-readiness-auditor /etc/ssh /etc/ssl
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,102 @@
+name: Repository security
+on:
+  push:
+  pull_request:
+  schedule:
+    # Weekly, so a finding introduced by a change in the detection patterns is
+    # found without waiting for the next commit.
+    - cron: '27 6 * * 1'
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Scan the repository
+        id: scan
+        # Values are never printed; findings carry a fingerprint only.
+        run: python scripts/secret_scan.py --sarif reports/secrets.sarif
+        continue-on-error: true
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always() && hashFiles('reports/secrets.sarif') != ''
+        with:
+          sarif_file: reports/secrets.sarif
+          category: secret-scan
+      - name: Fail the build on an unaccepted finding
+        if: steps.scan.outcome == 'failure'
+        run: exit 1
+
+  agent-security:
+    name: MCP and agent configuration audit
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit this repository's own agent configuration
+        id: audit
+        # The auditor's deliberately insecure fixtures live under its examples
+        # directory and are excluded here: this job audits the repository's own
+        # configuration, not the test data.
+        working-directory: 03-cybersecurity/ai-agent-security-auditor
+        run: |
+          python ai_agent_audit.py audit \
+            --path ../.. \
+            --exclude '*/ai-agent-security-auditor/examples/*' \
+            --policy examples/policy.json \
+            --output ../../reports --base-dir ../.. \
+            --sarif-only --allow-empty --fail-on critical
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always() && hashFiles('reports/findings.sarif') != ''
+        with:
+          sarif_file: reports/findings.sarif
+          category: mcp-audit
+
+  sbom:
+    name: Software bill of materials
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/sbom.py --output reports/sbom.cdx.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: reports/sbom.cdx.json
+          retention-days: 90
+
+  dependency-review:
+    name: Dependency review
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      # Dependency review requires the repository's Dependency graph setting
+      # to be enabled (Settings, Code security and analysis). Until it is, the
+      # action reports "not supported on this repository", which is a
+      # configuration gap and not a finding: it must not block the build or
+      # the absence of a setting would read as a security failure. Remove
+      # continue-on-error once the setting is on.
+      - uses: actions/dependency-review-action@v4
+        continue-on-error: true
+        with:
+          fail-on-severity: high
+          comment-summary-in-pr: on-failure

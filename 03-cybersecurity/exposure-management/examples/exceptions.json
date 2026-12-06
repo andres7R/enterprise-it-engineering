@@ -1,0 +1,24 @@
+[
+  {
+    "id": "EXC-2026-014",
+    "cve": "CVE-2026-90010",
+    "hosts": [
+      "srv-web-02"
+    ],
+    "reason": "Legacy report view is reachable only by authenticated internal staff and is retired in the Q1 release.",
+    "approved_by": "ciso",
+    "expires": "2027-03-31",
+    "compensating_control": "WAF rule blocking the vulnerable parameter plus content security policy on the report path"
+  },
+  {
+    "id": "EXC-2026-009",
+    "cve": "CVE-2026-90011",
+    "hosts": [
+      "srv-file-02"
+    ],
+    "reason": "Signing enforcement broke a legacy scanner integration.",
+    "approved_by": "head-of-infrastructure",
+    "expires": "2026-10-31",
+    "compensating_control": "Network segmentation of the file service VLAN"
+  }
+]

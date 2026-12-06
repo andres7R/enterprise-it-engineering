@@ -1,0 +1,13 @@
+# Synthetic client configuration with legacy compatibility still enabled for
+# an old appliance, which is how broken algorithms survive in production.
+Host *
+    KexAlgorithms curve25519-sha256,diffie-hellman-group14-sha1
+    HostKeyAlgorithms ssh-ed25519,ssh-rsa,ssh-dss
+    Ciphers aes256-ctr,aes128-cbc,3des-cbc
+    MACs hmac-sha2-256,hmac-sha1
+    PubkeyAcceptedKeyTypes ssh-ed25519,ssh-rsa
+
+Host bastion.lab.example
+    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,curve25519-sha256
+    HostKeyAlgorithms ssh-ed25519
+    Ciphers chacha20-poly1305@openssh.com

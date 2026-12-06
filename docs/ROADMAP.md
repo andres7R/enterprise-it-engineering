@@ -1,6 +1,9 @@
 # Roadmap
 
-40 proposed projects across ten domains. One MVP implemented; 39 planned.
+42 proposed projects across ten domains. Five implemented; 37 planned.
+
+The catalogue below and the domain READMEs are cross-checked by
+`scripts/validate_foundation.py` on every push, so the two cannot drift apart.
 
 ## Cloud Computing
 
@@ -18,8 +21,10 @@
 
 ## Cybersecurity
 
-- [ ] Vulnerability Management Platform
-- [ ] Mini SOC Enterprise Lab
+- [x] [Threat Detection Lab](../03-cybersecurity/threat-detection-lab/README.md)
+- [x] [Exposure Management](../03-cybersecurity/exposure-management/README.md)
+- [x] [PQC Readiness Auditor](../03-cybersecurity/pqc-readiness-auditor/README.md)
+- [x] [AI Agent Security Auditor](../03-cybersecurity/ai-agent-security-auditor/README.md)
 - [ ] Linux Threat Detection Toolkit
 - [ ] Web Security Assessment Lab
 - [ ] Threat Intelligence Aggregator
@@ -72,4 +77,9 @@
 - [ ] Cybersecurity Training Labs
 - [ ] Digital Forensics Lab
 
-First implementation: Cloud Migration Toolkit. No delivery dates are committed.
+No delivery dates are committed. Projects are promoted from planned to
+implemented only when they meet the [engineering
+standards](ENGINEERING-STANDARDS.md): source, setup and usage instructions,
+architecture documentation, synthetic fixtures, tests, security
+considerations and declared limitations. The validator enforces the
+documentation and test requirements mechanically.

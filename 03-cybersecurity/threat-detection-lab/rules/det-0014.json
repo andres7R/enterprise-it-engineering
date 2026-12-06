@@ -1,0 +1,165 @@
+{
+  "id": "DET-0014",
+  "uuid": "9b1e4c86-2d57-4f30-a86b-6c0d9e2f5a71",
+  "title": "Possible web shell upload",
+  "description": "A successful POST that writes a server-executable extension into an upload path. This is the hand-off from exploitation to persistent access.",
+  "status": "test",
+  "author": "Andrés Ramírez",
+  "date": "2026-12-05",
+  "severity": "critical",
+  "confidence": "medium",
+  "logsource": {
+    "product": "web",
+    "service": "access"
+  },
+  "attack": {
+    "tactics": [
+      "TA0003"
+    ],
+    "techniques": [
+      "T1505.003"
+    ]
+  },
+  "type": "match",
+  "selection": [
+    {
+      "field": "http.method",
+      "op": "eq",
+      "value": "POST"
+    },
+    {
+      "field": "http.status",
+      "op": "lt",
+      "value": 400
+    },
+    {
+      "field": "http.path",
+      "op": "regex",
+      "value": [
+        "(?i)\\.(php|phtml|jsp|jspx|aspx|ashx)(\\?|$)"
+      ]
+    },
+    {
+      "field": "http.path",
+      "op": "icontains",
+      "value": [
+        "upload",
+        "tmp",
+        "media",
+        "files",
+        "images"
+      ]
+    }
+  ],
+  "group_by": [
+    "host.name",
+    "src_ip"
+  ],
+  "response": {
+    "triage": "Hash the written file, remove it, and look for subsequent GET requests to the same path from any source.",
+    "runbook": "RB-006",
+    "automation": "isolate_host"
+  },
+  "false_positives": [
+    "Content management systems that legitimately accept server pages, which should be filtered by path"
+  ],
+  "references": [
+    "https://attack.mitre.org/techniques/T1505/003/"
+  ],
+  "tests": {
+    "true_positive": [
+      [
+        {
+          "time": 1764950400000,
+          "ts": "",
+          "class_uid": 4002,
+          "class_name": "HTTP Activity",
+          "activity_name": "HTTP Request",
+          "source": "web_access",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "success",
+          "host.name": "srv-web-01",
+          "actor.user": "",
+          "target.user": "",
+          "src_ip": "198.51.100.37",
+          "dst_ip": "",
+          "dst_port": 443,
+          "proto": "tcp",
+          "process.name": "",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "POST",
+          "http.path": "/uploads/shell.php",
+          "http.status": 201,
+          "http.user_agent": "curl/8.6.0",
+          "bytes_out": 120,
+          "event_code": "201",
+          "message": ""
+        }
+      ]
+    ],
+    "true_negative": [
+      [
+        {
+          "time": 1764950400000,
+          "ts": "",
+          "class_uid": 4002,
+          "class_name": "HTTP Activity",
+          "activity_name": "HTTP Request",
+          "source": "web_access",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "success",
+          "host.name": "srv-web-01",
+          "actor.user": "",
+          "target.user": "",
+          "src_ip": "198.51.100.37",
+          "dst_ip": "",
+          "dst_port": 443,
+          "proto": "tcp",
+          "process.name": "",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "POST",
+          "http.path": "/uploads/photo.jpg",
+          "http.status": 201,
+          "http.user_agent": "curl/8.6.0",
+          "bytes_out": 120,
+          "event_code": "201",
+          "message": ""
+        }
+      ],
+      [
+        {
+          "time": 1764950400000,
+          "ts": "",
+          "class_uid": 4002,
+          "class_name": "HTTP Activity",
+          "activity_name": "HTTP Request",
+          "source": "web_access",
+          "line": 1,
+          "raw": "fixture",
+          "outcome": "failure",
+          "host.name": "srv-web-01",
+          "actor.user": "",
+          "target.user": "",
+          "src_ip": "198.51.100.37",
+          "dst_ip": "",
+          "dst_port": 443,
+          "proto": "tcp",
+          "process.name": "",
+          "process.cmdline": "",
+          "file.path": "",
+          "http.method": "POST",
+          "http.path": "/uploads/shell.php",
+          "http.status": 403,
+          "http.user_agent": "curl/8.6.0",
+          "bytes_out": 120,
+          "event_code": "403",
+          "message": ""
+        }
+      ]
+    ]
+  }
+}
