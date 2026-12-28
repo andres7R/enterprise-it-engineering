@@ -7,4 +7,4 @@
 # release to keep one optional dashboard installable on 3.10 would be the
 # wrong trade. On 3.10 the install resolves to nothing and the Studio tests
 # skip themselves.
-streamlit==1.68.0; python_version >= "3.11"
+streamlit==1.69.0; python_version >= "3.11"
